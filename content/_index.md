@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Internship Duration:** From 14/09/2026 to 14/12/2026
 
-![alt text](03a795a9-08ba-401c-8fd9-6bcab5b2d42b.jpg)
+![Dương Hiển Quang](/images/avatar.jpg)
 
 ### Report Content
 

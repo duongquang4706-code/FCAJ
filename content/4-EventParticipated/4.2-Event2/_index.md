@@ -33,4 +33,4 @@ chapter: false
 
 ### Check-in photo
 
-![alt text](1795881646417_2084334038907519803_1134655217933927017_a90b6b543435635c557f59c0580e86d9.jpg)
+![Check-in Event 2](/images/4-EventParticipated/event2.jpg)

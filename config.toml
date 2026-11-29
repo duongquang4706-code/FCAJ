@@ -2,7 +2,9 @@
 # Nếu sau này gắn custom domain, đổi lại thành "https://ten-mien-cua-ban/"
 baseURL = "https://duongquang4706-code.github.io/FCAJ/"
 relativeURLs = false
-canonifyURLs = false
+# Bật để các đường dẫn ảnh kiểu "/images/..." trong markdown được ghép baseURL
+# (cần cho GitHub Pages project site: .../FCAJ/images/...)
+canonifyURLs = true
 defaultContentLanguage = "en"
 
 # Change the default theme to be use when building the site with Hugo

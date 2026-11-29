@@ -25,7 +25,7 @@ chapter: false
 
 &emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
-![alt text](03a795a9-08ba-401c-8fd9-6bcab5b2d42b.jpg)
+![Dương Hiển Quang](/images/avatar.jpg)
 
 ### Nội dung báo cáo
 

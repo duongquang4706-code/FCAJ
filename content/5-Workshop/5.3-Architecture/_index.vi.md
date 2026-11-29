@@ -10,7 +10,7 @@ pre: " <b> 5.3. </b> "
 
 ### Sơ đồ
 
-![alt text](notecollab-architecture.png)
+![Kiến trúc NoteCollab](/images/2-Proposal/notecollab-architecture.png)
 
 ### Dịch vụ và lý do chọn
 
