@@ -1,33 +1,31 @@
 ---
 title: "Báo cáo thực tập"
-date: 2024-01-01
+date: 2026-11-11
 weight: 1
 chapter: false
 ---
 
 # Báo cáo thực tập
+
 ### Thông tin sinh viên:
-&emsp; **Họ và tên:** Nguyễn Văn A
 
-&emsp; **Số điện thoại:** 0989888999
+&emsp; **Họ và tên:** Dương Hiển Quang
 
-&emsp; **Email:** Anguyenvan@gmail.com
+&emsp; **Số điện thoại:** 0817529628
 
-&emsp; **Trường:** Đại học Sư phạm Kỹ thuật TP.HCM
+&emsp; **Email:** duongquang4706@gmail.com
 
-&emsp; **Ngành:** Công nghệ thông tin
+&emsp; **Trường:** Đại học FPT TP.HCM
 
-&emsp; **Lớp:** AWS082025
+&emsp; **Ngành:** Trí tuệ nhân tạo
 
 &emsp; **Công ty thực tập:** Công ty TNHH Amazon Web Services Viet Nam
 
-&emsp; **Vị trí thực tập:** Workforce Bootcamp - First Cloud AI Journey
+&emsp; **Vị trí thực tập:** FCJ Cloud Intern
 
-&emsp; **Thời gian thực tập:** Từ ngày 12/08/2025 đến ngày 12/11/2025
+&emsp; **Thời gian thực tập:** Từ ngày 14/09/2026 đến ngày 14/12/2026
 
-![Ảnh đại diện của bạn](/images/avatar.png)
-
-
+![alt text](03a795a9-08ba-401c-8fd9-6bcab5b2d42b.jpg)
 
 ### Nội dung báo cáo
 

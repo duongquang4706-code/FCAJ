@@ -1,59 +1,35 @@
 ---
-title: "Worklog Tuần 2"
-date: 2024-01-01
-weight: 1
+title: "Tuần 2"
+date: 2026-09-21
+weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 2: Dịch vụ AWS cốt lõi & kiến trúc
 
 ### Mục tiêu tuần 2:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Nắm dịch vụ cốt lõi sẽ dùng: S3, CloudFront, API Gateway, Lambda, DynamoDB, Cognito.
+- Hiểu luồng xác thực JWT và mô hình dữ liệu single-table.
+- Vẽ kiến trúc và viết bản proposal nháp.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **S3 & CloudFront** <br> - Bucket private, khái niệm OAC thay OAI. <br> - CDN, cache, chứng chỉ TLS mặc định. | 21/09/2026 | 21/09/2026 | https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/private-content-restricting-access-to-s3.html |
+| 2 | **API Gateway & Lambda** <br> - So sánh HTTP API và REST API (giá, authorizer). <br> - Lambda Node 22, scale-to-zero, biến môi trường. | 22/09/2026 | 22/09/2026 | https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-jwt-authorizer.html |
+| 3 | **DynamoDB** <br> - On-demand, PK/SK, GSI1. <br> - Lý do chọn một bảng thay vì nhiều bảng. | 23/09/2026 | 23/09/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ |
+| 4 | **Cognito & JWT** <br> - User pool, Hosted UI, authorization code + PKCE. <br> - Claim sub/email dùng làm ownerId. | 24/09/2026 | 24/09/2026 | https://docs.aws.amazon.com/cognito/latest/developerguide/ |
+| 5 | **Thiết kế & proposal** <br> - Vẽ sơ đồ kiến trúc, chốt luồng dữ liệu. <br> - Viết proposal nháp: vấn đề, phạm vi, kiến trúc, chi phí. | 25/09/2026 | 25/09/2026 | https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/ |
 
-### Kết quả đạt được tuần 2:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Hiểu rõ vai trò từng dịch vụ và lý do chọn.
+- Có sơ đồ kiến trúc và bản proposal đầu tiên.
+- Chốt mô hình dữ liệu single-table với GSI1.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Chốt được kiến trúc và kế hoạch triển khai cho các tuần sau.

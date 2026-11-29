@@ -1,31 +1,28 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "Blog 2 - Serverless rẻ vì kiến trúc, không phải vì hạn mức miễn phí"
+date: 2026-11-27
+weight: 2
 chapter: false
-pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-# SESSION POLICIES TRONG AMAZON EKS POD IDENTITY
+# Blog 2: Serverless rẻ vì kiến trúc, không phải vì hạn mức miễn phí
 
-Amazon EKS Pod Identity vừa bổ sung tính năng session policies, cho phép bạn thu hẹp quyền IAM một cách linh hoạt và chính xác cho từng pod mà không cần tạo thêm nhiều IAM roles riêng biệt. Đây là bước tiến quan trọng giúp áp dụng nguyên tắc least privilege hiệu quả hơn trong môi trường Kubernetes quy mô lớn.
+### Bài đăng
 
-Các điểm chính cần nắm:
+- **Cộng đồng:** AWS Study Group VN (Facebook)
+- [**Link:**](https://www.facebook.com/groups/awsstudygroupfcj/posts/2350185095746449)
 
-* Session policy là một IAM policy inline được chỉ định khi tạo hoặc cập nhật Pod Identity association.
-* Quyền hiệu quả = intersection (giao) giữa permissions của IAM role và session policy → session policy chỉ có thể thu hẹp, không thể mở rộng quyền.
-* Giúp tránh tình trạng over-permissioning khi reuse chung một IAM role cho nhiều workloads có nhu cầu khác nhau.
-* Hỗ trợ cả same-account và cross-account (qua IAM role chaining).
-* Giảm đáng kể số lượng IAM roles cần quản lý, tránh chạm giới hạn quota IAM trong cluster lớn.
-* Cấu hình dễ dàng qua AWS Management Console, AWS CLI hoặc AWS SDK khi tạo association giữa Kubernetes ServiceAccount và IAM role.
+### Nội dung chính
 
-Tính năng này đặc biệt hữu ích khi bạn có nhiều ứng dụng chạy trên cùng một IAM role nhưng cần giới hạn quyền khác nhau (ví dụ: một pod chỉ đọc S3 bucket cụ thể, pod khác chỉ gọi một số API nhất định).
+- Đơn giá lấy từ Price List API, không chép bảng giá: API Gateway 1,25 USD/triệu request, Lambda 0,20 USD/triệu.
+- Nếu bỏ toàn bộ free tier: 1/10/100 người dùng tốn khoảng 0,50 / 0,53 / 0,78 USD/tháng — chủ yếu là chi phí cố định.
+- Phân biệt free tier vĩnh viễn (Lambda, CloudFront, CloudWatch 10 alarm) với free tier 12 tháng (API Gateway, S3).
+- Ba khoản dễ làm hoá đơn tăng: CloudWatch Logs ingest, CloudFront truyền ra, DynamoDB on-demand không có free tier request.
+- WAF là khoản cố định lớn nhất khi mở cho người ngoài: 9 USD/tháng (ACL + 4 rule), đúng lúc mới bật.
+- Kết luận: rẻ không có nghĩa là miễn phí, và rẻ không có nghĩa là an toàn.
 
-...Hình ảnh...
+### Điều học được
 
-...Link...
-
-...Hướng dẫn...
+- Ước tính chi phí phải dựa trên đơn giá thật và mức dùng thật.
+- Ở quy mô nhỏ, chi phí cố định quyết định hoá đơn.
+- Thêm dịch vụ bảo mật là quyết định chi phí, không chỉ kỹ thuật.

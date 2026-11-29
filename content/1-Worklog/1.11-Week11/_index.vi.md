@@ -1,59 +1,36 @@
 ---
-title: "Worklog Tuần 11"
-date: 2024-01-01
-weight: 2
+title: "Tuần 11"
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 11: Giám sát, WAF & hạ tầng edge
 
 ### Mục tiêu tuần 11:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Giám sát, rate limit, chi phí.
+- Đưa edge layer vào CloudFormation, bật WAF.
+- Chuyển domain, chạy kiểm thử cuối.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Giám sát** <br> - 5 alarm, dashboard, log retention 7 ngày. <br> - Metric filter bắt lỗi không xử lý. | 23/11/2026 | 23/11/2026 | https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ |
+| 2 | **Rate limit & giới hạn** <br> - 10 req/s, burst 20; title 200 ký tự, content 100 KB. <br> - Test 60 request song song, nhận 503. | 24/11/2026 | 24/11/2026 | https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html |
+| 3 | **Chi phí** <br> - Đối chiếu bảng giá, viết tài liệu chi phí. <br> - Rà hoá đơn, đặt budget, ước tính 1/10/100 user. | 25/11/2026 | 25/11/2026 | https://calculator.aws/ |
+| 4 | **WAF & bỏ allowlist** <br> - Managed rules + rate-limit theo IP. <br> - Hạ `SizeRestrictions_BODY` về Count để không chặn note lớn. | 26/11/2026 | 26/11/2026 | https://docs.aws.amazon.com/waf/latest/developerguide/ |
+| 5 | **Edge IaC & cutover** <br> - Stack CloudFormation: CloudFront, WAF, function, OAC, key group. <br> - Signed cookie cho ảnh, đổi domain, smoke test 33/33. | 27/11/2026 | 27/11/2026 | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distribution.html |
 
-### Kết quả đạt được tuần 11:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Hệ thống có cảnh báo, rate limit và WAF.
+- Toàn bộ edge layer dựng lại được bằng CloudFormation.
+- Ảnh yêu cầu signed cookie; gọi thẳng S3/API bị chặn.
+- Smoke test 33/33 trên domain mới.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Hệ thống chạy production ở mức đồ án: có giám sát, bảo mật và hạ tầng là code.

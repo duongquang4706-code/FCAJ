@@ -1,58 +1,34 @@
 ---
-title: "Worklog Tuần 6"
-date: 2024-01-01
-weight: 1
+title: "Tuần 6"
+date: 2026-10-19
+weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 6: Editor, autosave, xung đột
 
 ### Mục tiêu tuần 6:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Editor Tiptap, autosave, xử lý xung đột trên UI.
+- Giữ trải nghiệm soạn thảo mượt, không nhảy con trỏ.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Tiptap** <br> - Cài editor, `immediatelyRender: false` cho static export. <br> - Toolbar cần `shouldRerenderOnTransaction`. | 19/10/2026 | 19/10/2026 | https://tiptap.dev/docs |
+| 2 | **Autosave** <br> - Debounce 800ms, trạng thái đang lưu/đã lưu/lỗi. <br> - Nút "Lưu ngay" khi cần. | 20/10/2026 | 20/10/2026 | https://react.dev/reference/react/useEffect |
+| 3 | **Xung đột trên UI** <br> - Nhận 409, hiện banner, tải bản mới nhất. <br> - Cho người dùng chọn giữ bản của mình. | 21/10/2026 | 21/10/2026 | https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/409 |
+| 4 | **Sửa lỗi con trỏ** <br> - Không gọi setContent sau mỗi autosave. <br> - Chỉ nạp lại khi `docKey` đổi. | 22/10/2026 | 22/10/2026 | https://tiptap.dev/docs |
+| 5 | **Hoàn thiện editor** <br> - Toolbar đầy đủ, CSS cho nội dung note. <br> - Test 2 tab, xác nhận không ghi đè im lặng. | 23/10/2026 | 23/10/2026 | https://tiptap.dev/docs |
 
-### Kết quả đạt được tuần 6:
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+### Kết quả đạt được:
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+- Editor soạn thảo mượt, tự lưu sau 0,8 giây.
+- Xung đột hiện rõ cho người dùng, không mất dữ liệu.
+- Không còn lỗi nhảy con trỏ khi lưu.
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
+---
 
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Editor và autosave hoàn chỉnh: trải nghiệm soạn thảo và an toàn dữ liệu đạt mức dùng được.

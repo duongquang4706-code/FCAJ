@@ -1,31 +1,28 @@
 ---
-title: "Blog 3"
-date: 2024-01-01
-weight: 1
+title: "Blog 3 - Private S3 + CloudFront: five 403s and three traps when the API shares the domain"
+date: 2026-11-28
+weight: 3
 chapter: false
-pre: " <b> 3.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# Blog 3: Private S3 + CloudFront: five 403s and three traps when the API shares the domain
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### Post
 
-Key points to know:
+- **Community:** AWS Study Group VN (Facebook)
+- **Published:** 28/11/2026
+- [**Link:**](https://www.facebook.com/groups/awsstudygroupfcj/posts/2352385302193095)
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Summary
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+- Five 403s when moving a static site to private S3: missing `index.html` rewrite, function stages, `s3 sync` metadata, invalidation, OAC endpoint.
+- Three traps when the API and images join the same distribution: Host header, `/notes` path collision, signed cookies.
+- Fixes with real commands and function code.
+- A header-based diagnosis table: `x-amz-cf-id` is CloudFront, `x-amzn-*` is API Gateway, `Server: AmazonS3` is S3.
+- Lessons: adding an origin does not close the old path; `no-cache` is not enough if the cache policy has Minimum TTL > 0.
 
-...Image...
+### What I learned
 
-...Link...
-
-...Guide...
+- AccessDenied says nothing; check layer by layer.
+- Response headers reveal which layer failed.
+- OAC, caching and functions are the easiest things to get wrong when building CloudFront by hand.

@@ -1,59 +1,34 @@
 ---
-title: "Worklog Tuần 10"
-date: 2024-01-01
-weight: 2
+title: "Tuần 10"
+date: 2026-11-16
+weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 10: Nhóm chia sẻ
 
 ### Mục tiêu tuần 10:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Nhóm chia sẻ (team workspace).
+- Sửa các lỗi phát sinh khi dùng dữ liệu cũ.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Mô hình nhóm** <br> - `GROUP#gid/META`, `MEMBER#email`, `NOTE#id`. <br> - Index ngược `USER#email/GROUP#gid`. | 16/11/2026 | 16/11/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ |
+| 2 | **Quyền nhóm** <br> - Note giữ `groupRoles {gid: role}`. <br> - resolveAccess: chủ → member → nhóm, lấy role cao nhất. | 17/11/2026 | 17/11/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ |
+| 3 | **API nhóm** <br> - Tạo/xoá nhóm, thêm/bỏ thành viên. <br> - gid 32 ký tự hex (không dùng UUID). | 18/11/2026 | 18/11/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/transaction-apis.html |
+| 4 | **Sửa lỗi map lồng** <br> - `SET groupRoles.gid` lỗi khi map chưa có. <br> - Đọc trước, chọn `SET #m.#g` hoặc `SET #m`, retry. | 19/11/2026 | 19/11/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html |
+| 5 | **Dọn nhóm & UI** <br> - Xoá index khi xoá nhóm, tránh "nhóm ma". <br> - Panel Nhóm: tạo, thêm người, chia sẻ note cho nhóm. | 20/11/2026 | 20/11/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ |
 
-### Kết quả đạt được tuần 10:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Nhóm hoạt động: thêm người là thấy note ngay.
+- Không fan-out quyền, không lệch dữ liệu.
+- Dữ liệu cũ vẫn xử lý được.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Nhóm chia sẻ hoàn chỉnh: chia sẻ theo nhóm mà không phải cấp quyền từng note.

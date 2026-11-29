@@ -1,59 +1,37 @@
 ---
-title: "Worklog Tuần 1"
-date: 2024-01-01
+title: "Tuần 1"
+date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 1: Làm quen & an toàn tài khoản
 
 ### Mục tiêu tuần 1:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Làm quen thành viên chương trình, nắm quy định và mục tiêu 11 tuần.
+- Ôn khái niệm cloud, AWS global infrastructure (Region, AZ, Edge).
+- Bảo vệ tài khoản: MFA, user admin, budget cảnh báo.
+- Cài toolchain: AWS CLI v2, SAM CLI, Node 22, Docker.
+- Deploy hàm hello-world đầu tiên lên AWS.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Kickoff & phạm vi** <br> - Đọc quy định thực tập, thống nhất mục tiêu và sản phẩm bàn giao. <br> - Tạo repo, ghi chú kế hoạch 11 tuần. | 14/09/2026 | 14/09/2026 | https://aws.amazon.com/what-is-cloud-computing/ |
+| 2 | **Cloud & AWS cơ bản** <br> - Region/AZ/Edge, mô hình trả theo mức dùng. <br> - Tìm hiểu chính sách Free plan và SCP của tài khoản. | 15/09/2026 | 15/09/2026 | https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html |
+| 3 | **An toàn tài khoản** <br> - Bật MFA cho root, tạo user admin, tạo access key. <br> - Bật AWS Budgets cảnh báo 5 và 20 USD. | 16/09/2026 | 16/09/2026 | https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html |
+| 4 | **Toolchain** <br> - Cài AWS CLI v2, SAM CLI, Node 22, Docker. <br> - Kiểm tra danh tính và region bằng sts get-caller-identity. | 17/09/2026 | 17/09/2026 | https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/ |
+| 5 | **Hello-world** <br> - Tạo SAM template tối giản, sam build/deploy. <br> - Gọi GET /hello, ghi chú lỗi SCP chặn region. | 18/09/2026 | 18/09/2026 | https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/ |
 
-### Kết quả đạt được tuần 1:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Tài khoản có MFA, user admin riêng, budget cảnh báo.
+- Toolchain chạy được trên máy Windows (AWS CLI, SAM, Node, Docker).
+- Hàm hello-world deploy thành công, hiểu vì sao bị chặn region.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Môi trường phát triển đã sẵn sàng và tài khoản được bảo vệ.

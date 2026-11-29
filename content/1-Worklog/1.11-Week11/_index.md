@@ -1,57 +1,36 @@
 ---
-title: "Week 11 Worklog"
-date: 2024-01-01
-weight: 2
+title: "Week 11"
+date: 2026-11-23
+weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+# Week 11: Monitoring, WAF & edge infrastructure
 
 ### Week 11 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Monitoring, rate limiting, cost.
+- Move the edge layer into CloudFormation, enable WAF.
+- Cut over the domain and run final tests.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Monitoring** <br> - 5 alarms, dashboard, 7-day log retention. <br> - Metric filter for unhandled errors. | 23/11/2026 | 23/11/2026 | https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ |
+| 2 | **Rate limit & caps** <br> - 10 req/s, burst 20; title 200 chars, content 100 KB. <br> - 60 parallel requests return 503. | 24/11/2026 | 24/11/2026 | https://docs.aws.amazon.com/apigateway/latest/developerguide/http-api-throttling.html |
+| 3 | **Cost** <br> - Check the price list, write the cost notes. <br> - Review invoices, set the budget, estimate 1/10/100 users. | 25/11/2026 | 25/11/2026 | https://calculator.aws/ |
+| 4 | **WAF & drop allowlist** <br> - Managed rules + per-IP rate limit. <br> - Override `SizeRestrictions_BODY` to Count so large notes pass. | 26/11/2026 | 26/11/2026 | https://docs.aws.amazon.com/waf/latest/developerguide/ |
+| 5 | **Edge IaC & cutover** <br> - CloudFormation stack: CloudFront, WAF, function, OAC, key group. <br> - Signed cookies for images, domain cutover, smoke test 33/33. | 27/11/2026 | 27/11/2026 | https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-cloudfront-distribution.html |
 
 ### Week 11 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Alerts, rate limiting and WAF in place.
+- The whole edge layer is reproducible with CloudFormation.
+- Images require a signed cookie; direct S3/API calls are blocked.
+- Smoke test 33/33 on the new domain.
 
-* Successfully created and configured an AWS Free Tier account.
+---
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+👉 **Outcome:** A project-grade production system with monitoring, security and infrastructure as code.

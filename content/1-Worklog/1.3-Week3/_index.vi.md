@@ -1,59 +1,35 @@
 ---
-title: "Worklog Tuần 3"
-date: 2024-01-01
-weight: 1
+title: "Tuần 3"
+date: 2026-09-28
+weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
+# Tuần 3: DynamoDB & CRUD API
 
 ### Mục tiêu tuần 3:
 
-* Kết nối, làm quen với các thành viên trong First Cloud AI Journey.
-* Hiểu dịch vụ AWS cơ bản, cách dùng console & CLI.
+- Dựng bảng DynamoDB và API CRUD.
+- Viết router Lambda, kiểm tra dữ liệu đầu vào.
+- Chạy được ở local trước khi deploy.
 
-### Các công việc cần triển khai trong tuần này:
-| Thứ | Công việc                                                                                                                                                                                   | Ngày bắt đầu | Ngày hoàn thành | Nguồn tài liệu                            |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------ | --------------- | ----------------------------------------- |
-| 2   | - Làm quen với các thành viên FCAJ <br> - Đọc và lưu ý các nội quy, quy định tại đơn vị thực tập                                                                                             | 11/08/2025   | 11/08/2025      |
-| 3   | - Tìm hiểu AWS và các loại dịch vụ <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                            | 12/08/2025   | 12/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Tạo AWS Free Tier account <br> - Tìm hiểu AWS Console & AWS CLI <br> - **Thực hành:** <br>&emsp; + Tạo AWS account <br>&emsp; + Cài AWS CLI & cấu hình <br> &emsp; + Cách sử dụng AWS CLI | 13/08/2025   | 13/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Tìm hiểu EC2 cơ bản: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - Các cách remote SSH vào EC2 <br> - Tìm hiểu Elastic IP   <br>                  | 14/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Thực hành:** <br>&emsp; + Tạo EC2 instance <br>&emsp; + Kết nối SSH <br>&emsp; + Gắn EBS volume                                                                                         | 15/08/2025   | 15/08/2025      | <https://cloudjourney.awsstudygroup.com/> |
+### Công việc trong tuần:
 
+| Ngày | Công việc | Bắt đầu | Hoàn thành | Tài liệu tham khảo |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Thiết kế bảng** <br> - Chốt PK/SK (`NOTE#id`, `META`) và GSI1 (`OWNER#sub`). <br> - Khai báo bảng on-demand bằng SAM. | 28/09/2026 | 28/09/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ |
+| 2 | **Router Lambda** <br> - Tách handler, helper `json()`, đọc claim từ event. <br> - Khung switch theo routeKey. | 29/09/2026 | 29/09/2026 | https://docs.aws.amazon.com/lambda/latest/dg/ |
+| 3 | **POST/GET notes** <br> - Tạo note với ownerId từ `sub`, validate title. <br> - Danh sách note theo GSI1, mới nhất trước. | 30/09/2026 | 30/09/2026 | https://docs.aws.amazon.com/lambda/latest/dg/ |
+| 4 | **PUT/DELETE** <br> - Cập nhật note, tăng `version`, soft delete. <br> - Kiểm tra quyền chủ sở hữu ở server. | 01/10/2026 | 01/10/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html |
+| 5 | **Chạy local** <br> - DynamoDB Local trong Docker + sam local start-api. <br> - Test CRUD bằng curl, sửa lỗi encoding trên Windows. | 02/10/2026 | 02/10/2026 | https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DynamoDBLocal.html |
 
-### Kết quả đạt được tuần 3:
+### Kết quả đạt được:
 
-* Hiểu AWS là gì và nắm được các nhóm dịch vụ cơ bản: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Bảng DynamoDB và API CRUD chạy ở local.
+- Mọi truy vấn đều scope theo ownerId, không scan.
+- Biết các lỗi encoding khi build trên Windows.
 
-* Đã tạo và cấu hình AWS Free Tier account thành công.
+---
 
-* Làm quen với AWS Management Console và biết cách tìm, truy cập, sử dụng dịch vụ từ giao diện web.
-
-* Cài đặt và cấu hình AWS CLI trên máy tính bao gồm:
-  * Access Key
-  * Secret Key
-  * Region mặc định
-  * ...
-
-* Sử dụng AWS CLI để thực hiện các thao tác cơ bản như:
-
-  * Kiểm tra thông tin tài khoản & cấu hình
-  * Lấy danh sách region
-  * Xem dịch vụ EC2
-  * Tạo và quản lý key pair
-  * Kiểm tra thông tin dịch vụ đang chạy
-  * ...
-
-* Có khả năng kết nối giữa giao diện web và CLI để quản lý tài nguyên AWS song song.
-* ...
-
-
+👉 **Kết luận:** Nền tảng backend hoàn thành, sẵn sàng deploy và nối frontend.

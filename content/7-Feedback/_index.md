@@ -1,47 +1,79 @@
 ---
 title: "Sharing and Feedback"
-date: 2024-01-01
+date: 2026-11-11
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+# Sharing and Feedback
 
-> Here, you can freely share your personal opinions about your experience participating in the First Cloud AI Journey program. This will help the FCAJ team improve any shortcomings based on the following aspects:
+### Thoughts on the FCAJ internship
 
-### Overall Evaluation
+What I value most is that the program makes you **own the whole lifecycle** of a
+product: from securing the account and picking a region, through infrastructure as
+code, to fixing a 403 at CloudFront, reading the bill and cleaning up. Before the
+internship I could write a Lambda function; afterwards I know what a multi-user
+system needs to run and to avoid losing data.
 
-**1. Working Environment**  
-The working environment is very friendly and open. FCAJ members are always willing to help whenever I encounter difficulties, even outside working hours. The workspace is tidy and comfortable, helping me focus better. However, I think it would be nice to have more social gatherings or team bonding activities to strengthen relationships.
+Three lessons stand out:
 
-**2. Support from Mentor / Team Admin**  
-The mentor provides very detailed guidance, explains clearly when I don’t understand, and always encourages me to ask questions. The admin team supports administrative tasks, provides necessary documents, and creates favorable conditions for me to work effectively. I especially appreciate that the mentor allows me to try and solve problems myself instead of just giving the answer.
+1. **Read the error before changing code.** An `AccessDenied` that looked like a
+   missing IAM permission was actually an SCP on a Free plan account restricting
+   the region. Understanding which layer blocks you saves hours.
+2. **Cost is part of the design.** A service that costs "only 9 USD/month" (WAF)
+   can be larger than everything else combined; enabling it is a technical
+   decision, not only a security one.
+3. **Infrastructure must be rebuildable.** Moving CloudFront/WAF into
+   CloudFormation showed the real value of infrastructure as code: delete it and
+   rebuild it without remembering CLI flags.
 
-**3. Relevance of Work to Academic Major**  
-The tasks I was assigned align well with the knowledge I learned at university, while also introducing me to new areas I had never encountered before. This allowed me to both strengthen my foundational knowledge and gain practical skills.
+Mentors and team admins responded quickly, especially when I was blocked by account
+policy or needed help with a hard AWS error. The community sessions also widened
+my view: from TCBS to attack chains, from Nitro to MCP.
 
-**4. Learning & Skill Development Opportunities**  
-During the internship, I learned many new skills such as using project management tools, teamwork skills, and professional communication in a corporate environment. The mentor also shared valuable real-world experiences that helped me better plan my career path.
+### Satisfaction
 
-**5. Company Culture & Team Spirit**  
-The company culture is very positive: everyone respects each other, works seriously but still keeps things enjoyable. When there are urgent projects, everyone works together and supports one another regardless of their position. This made me feel like a real part of the team, even as an intern.
+| Criterion | Score (1–5) | Note |
+|---|---|---|
+| Program content and path | 5 | Clear milestones, from basics to a real product |
+| Mentor / team admin support | 5 | Fast replies, unblocked quickly |
+| Environment and culture | 5 | Open, questions encouraged |
+| Hands-on opportunities | 4 | Some services blocked by account policy, needed workarounds |
+| Documentation and guidance | 4 | Good, but some parts required reading AWS Docs |
+| Duration and schedule | 3 | Quite tight near the end |
+| Administrative support | 4 | Fine; the submission process could be clearer |
 
-**6. Internship Policies / Benefits**  
-The company provides an internship allowance and offers flexible working hours when needed. In addition, having the opportunity to join internal training sessions is a big plus.
+**Average: 4.3/5.**
 
----
+### What could be improved
 
-### Additional Questions
-- What did you find **most satisfying** during your internship?  
-- What do you think the company **should improve** for future interns?  
-- If recommending to a friend, would you **suggest they intern here**? Why or why not?  
+- **Schedule:** the final phase piles up report, blogs and demo. Lock the scope
+  earlier and add intermediate report milestones.
+- **Account policy:** Free plan/SCP blocks some services and regions. Provide a
+  "what is blocked" checklist or a sandbox account for each intern.
+- **Earlier cost guidance:** WAF, logs and CloudFront are easy to underestimate; a
+  short session on reading invoices and using Budgets in week one would help.
+- **Regular technical reviews:** add one or two mid-term code/architecture reviews
+  to catch design mistakes early (e.g. a poor DynamoDB key choice).
+- **Clearer grading rubric:** give concrete examples for the blog and report so
+  interns know what "good" looks like.
+- **More team projects:** doing part of the work in a team would better reflect a
+  real workplace, especially for coordination and peer review.
 
----
+### Would I recommend the program to a friend? Why?
 
-### Suggestions & Expectations
-- Do you have any suggestions to improve the internship experience?  
-- Would you like to continue this program in the future?  
-- Any other comments (free sharing):
+**Yes.** Three reasons:
+
+1. **You build something real, not just follow tutorials.** You create the
+   account, deploy, debug and pay attention to cost — exactly what employers ask
+   about.
+2. **Someone unblocks you.** Mentors respond quickly when you hit policy or hard
+   AWS errors, instead of leaving you stuck for days.
+3. **You finish with something to show.** A working product plus a report, blog
+   posts and infrastructure as code — useful for a CV.
+
+What I would tell a friend first: the program requires **strong self-learning**; it
+is not a hand-holding course. Expect about 10–15 hours per week and some weeks
+spent waiting for CloudFront or untangling account policy. If you like building on
+your own and want a real product, it fits well.

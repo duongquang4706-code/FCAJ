@@ -1,57 +1,35 @@
 ---
-title: "Week 9 Worklog"
-date: 2024-01-01
-weight: 1
+title: "Week 9"
+date: 2026-11-09
+weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-{{% notice warning %}} 
-⚠️ **Note:** The following information is for reference purposes only. Please **do not copy verbatim** for your own report, including this warning.
-{{% /notice %}}
 
+# Week 9: Image attachments
 
 ### Week 9 Objectives:
 
-* Connect and get acquainted with members of First Cloud AI Journey.
-* Understand basic AWS services, how to use the console & CLI.
+- Finish presence in the UI.
+- Image attachments via private S3.
+- Control file size and type.
 
 ### Tasks to be carried out this week:
-| Day | Task                                                                                                                                                                                                   | Start Date | Completion Date | Reference Material                        |
-| --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------- | --------------- | ----------------------------------------- |
-| 2   | - Get acquainted with FCAJ members <br> - Read and take note of internship unit rules and regulations                                                                                                   | 08/11/2025 | 08/11/2025      |
-| 3   | - Learn about AWS and its types of services <br>&emsp; + Compute <br>&emsp; + Storage <br>&emsp; + Networking <br>&emsp; + Database <br>&emsp; + ... <br>                                              | 08/12/2025 | 08/12/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 4   | - Create AWS Free Tier account <br> - Learn about AWS Console & AWS CLI <br> - **Practice:** <br>&emsp; + Create AWS account <br>&emsp; + Install & configure AWS CLI <br> &emsp; + How to use AWS CLI | 08/13/2025 | 08/13/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 5   | - Learn basic EC2: <br>&emsp; + Instance types <br>&emsp; + AMI <br>&emsp; + EBS <br>&emsp; + ... <br> - SSH connection methods to EC2 <br> - Learn about Elastic IP   <br>                            | 08/14/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
-| 6   | - **Practice:** <br>&emsp; + Launch an EC2 instance <br>&emsp; + Connect via SSH <br>&emsp; + Attach an EBS volume                                                                                     | 08/15/2025 | 08/15/2025      | <https://cloudjourney.awsstudygroup.com/> |
 
+| Day | Task | Start Date | Completion Date | Reference Material |
+| :-- | :-- | :-- | :-- | :-- |
+| 1 | **Presence UI** <br> - Badges for open users, ✎ while typing. <br> - Stop polling and clear presence on leave. | 09/11/2026 | 09/11/2026 | https://developer.mozilla.org/en-US/docs/Web/API/setInterval |
+| 2 | **Image presign** <br> - `POST /images` returns a 5-minute PUT URL. <br> - Reject > 2 MB and unknown content types. | 10/11/2026 | 10/11/2026 | https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html |
+| 3 | **Serve images** <br> - `GET /images/{file}` 302 to a signed URL. <br> - Re-check size with HeadObject. | 11/11/2026 | 11/11/2026 | https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html |
+| 4 | **Editor image** <br> - 🖼 button, hidden file input, uploading state. <br> - Insert `<img>` into content; autosave stores HTML. | 12/11/2026 | 12/11/2026 | https://tiptap.dev/docs |
+| 5 | **Image testing** <br> - Upload → 302 → correct bytes. <br> - Direct S3 403; lifecycle expires orphans after 1 year. | 13/11/2026 | 13/11/2026 | https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html |
 
 ### Week 9 Achievements:
 
-* Understood what AWS is and mastered the basic service groups: 
-  * Compute
-  * Storage
-  * Networking 
-  * Database
-  * ...
+- Images insert into notes and upload directly to S3.
+- Private bucket; no data exposed via S3.
+- 2 MB and file-type limits enforced server-side.
 
-* Successfully created and configured an AWS Free Tier account.
+---
 
-* Became familiar with the AWS Management Console and learned how to find, access, and use services via the web interface.
-
-* Installed and configured AWS CLI on the computer, including:
-  * Access Key
-  * Secret Key
-  * Default Region
-  * ...
-
-* Used AWS CLI to perform basic operations such as:
-
-  * Check account & configuration information
-  * Retrieve the list of regions
-  * View EC2 service
-  * Create and manage key pairs
-  * Check information about running services
-  * ...
-
-* Acquired the ability to connect between the web interface and CLI to manage AWS resources in parallel.
-* ...
+👉 **Outcome:** Image support complete without bloating DynamoDB.

@@ -1,39 +1,37 @@
 ---
 title: "Worklog"
-date: 2024-01-01
+date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 1. </b> "
 ---
 
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
+# Worklog
 
-**On this page**, you will need to introduce your worklog. **How** did you complete it? How many weeks did you take to complete the program? **What** did you do in those weeks?
+Internship period: **14/09/2026 – 14/12/2026**. This worklog covers **11
+consecutive working weeks** (14/09 – 27/11/2026); 28/11 – 14/12 is reserved for
+finishing the report, the three blog posts and demo preparation.
 
-Typically, and as a standard, a worklog is carried out over about 3 months (throughout the internship period) with weekly contents as follows:
+Each week has its own page: objectives, a **daily** task table (Mon – Fri),
+achievements and references.
 
-**Week 1:** [Getting familiar with AWS and basic AWS services](1.1-week1/)
+| Week | Dates | Main content | Page |
+|---|---|---|---|
+| 1 | 14/09 – 18/09 | Onboarding, account safety, toolchain, hello-world | [Week 1](1.1-Week1/) |
+| 2 | 21/09 – 25/09 | Core AWS services, architecture, proposal draft | [Week 2](1.2-Week2/) |
+| 3 | 28/09 – 02/10 | DynamoDB, CRUD API, local run | [Week 3](1.3-Week3/) |
+| 4 | 05/10 – 09/10 | Conflict control, Next.js static export, S3 + CloudFront | [Week 4](1.4-Week4/) |
+| 5 | 12/10 – 16/10 | Caching, Cognito, PKCE, JWT authorizer | [Week 5](1.5-Week5/) |
+| 6 | 19/10 – 23/10 | Tiptap, autosave, 409 handling in the UI | [Week 6](1.6-Week6/) |
+| 7 | 26/10 – 30/10 | Sharing, viewer/editor, server-side authorisation | [Week 7](1.7-Week7/) |
+| 8 | 02/11 – 06/11 | Presence polling, version history, restore | [Week 8](1.8-Week8/) |
+| 9 | 09/11 – 13/11 | Image attachments via private S3 | [Week 9](1.9-Week9/) |
+| 10 | 16/11 – 20/11 | Shared groups, nested map and ghost group fixes | [Week 10](1.10-Week10/) |
+| 11 | 23/11 – 27/11 | Monitoring, rate limit, cost, WAF, edge IaC, cutover | [Week 11](1.11-Week11/) |
 
-**Week 2:** [Doing task A...](1.2-week2/)
+## 28/11 – 14/12/2026
 
-**Week 3:** [Doing task B...](1.3-week3/)
-
-**Week 4:** [Doing task C...](1.4-week4/)
-
-**Week 5:** [Doing task D...](1.5-week5/)
-
-**Week 6:** [Doing task E...](1.6-week6/)
-
-**Week 7:** [Doing task G...](1.7-week7/)
-
-**Week 8:** [Doing task H...](1.8-week8/)
-
-**Week 9:** [Doing task I...](1.9-week9/)
-
-**Week 10:** [Doing task L...](1.10-week10/)
-
-**Week 11:** [Doing task M...](1.11-week11/)
-
-**Week 12:** [Doing task N...](1.12-week12/)
+- Finish the report (proposal, worklog, workshop, self-evaluation, feedback).
+- Write and publish three blog posts for AWS Study Group.
+- Review cost, check alarms and prepare the demo script.
+- Clean up unused resources and re-check the pre-demo checklist.

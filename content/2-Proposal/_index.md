@@ -1,115 +1,261 @@
 ---
 title: "Proposal"
-date: 2024-01-01
+date: 2026-11-28
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# NoteCollab
+## A Serverless Collaborative Note-Taking Application on AWS
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+### 1. Problem Overview & Solution
 
-### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+NoteCollab is a web note-taking application for small teams (5–50 people), built
+entirely on AWS serverless services. Users sign in with their own account, create
+rich-text notes, share them with teammates as *viewer* or *editor*, attach images,
+browse version history, and share notes through groups.
 
-### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
+**The problem.** Small teams need one shared place for notes, but three things are
+usually done badly: (1) when two people edit at the same time, the last save
+silently overwrites the other; (2) documents are shared as a whole, so per-note
+permissions are coarse and hard to revoke; (3) data lives in a third-party SaaS,
+so the organisation does not control its lifecycle.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+**The solution.** A working prototype that addresses those three points on the
+server side:
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+- **No silent overwrite**: every note carries a `version`; clients send
+  `expectedVersion` and DynamoDB enforces it with `ConditionExpression`. A
+  mismatch returns **409 Conflict** with the latest copy so the user can decide.
+- **Per-note permissions**: `viewer`/`editor` per person, plus group roles.
+  Authorisation is checked **inside Lambda** on every write, not just hidden in
+  the UI.
+- **Data stays in the organisation's account**: everything lives in the DynamoDB
+  table and S3 buckets of the deploying AWS account. Infrastructure is code:
+  the backend in SAM and the edge layer (CloudFront, WAF, function, OAC, key
+  group) in a CloudFormation stack, so it can be rebuilt with two commands.
 
-### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
+The current build also includes: 30-version history with restore, image
+attachments (max 2 MB), shared groups, and presence via 10-second polling (who has
+the note open — not realtime).
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 2. Goals & Scope
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Goals
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+| Area | Goal |
+|---|---|
+| Functional | Note CRUD; autosave; conflict detection; viewer/editor sharing; groups; images; version history |
+| Technical | Pure serverless (nothing runs 24/7); infrastructure as code; every write authorised server-side |
+| Operations | CloudWatch monitoring (5 alarms); 7-day log retention; budget and WAF in place |
+| Learning | Full lifecycle: design → build → test → operate → cost control |
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+#### In scope
 
-### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
+- Web app for desktop/mobile browsers; a single region, `ap-southeast-1`.
+- Cognito sign-in (Hosted UI, authorisation code + PKCE).
+- Sharing by email and by group; two roles, viewer and editor.
+- Image attachments stored in a private S3 bucket and served through CloudFront.
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+#### Out of scope (considered, deliberately excluded)
 
-### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+- Realtime collaboration over WebSocket/CRDT — presence is polling; autosave plus
+  409 is enough to keep data safe.
+- Native mobile apps, email/push notifications.
+- Multi-tenancy, enterprise SSO, department-level permissions.
+- Offline editing and two-way sync.
 
-### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
+#### Success criteria
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+| Metric | Target |
+|---|---|
+| API latency (p95) | < 300 ms |
+| Error rate (5xx) | < 1% |
+| Monthly infrastructure cost | < 15 USD (including ~9 USD WAF) |
+| Cross-user data leaks | 0 |
+| Time to rebuild the whole stack from template | < 15 minutes |
 
-Total: $0.7/month, $8.40/12 months
+### 3. Problems to Solve
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+#### 3.1 Two people editing the same note
 
-### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
+The easy option is "last write wins", which silently loses data. NoteCollab uses
+**optimistic concurrency**: each save carries `expectedVersion`, and DynamoDB
+rejects the write if the version changed. The client receives 409, shows the
+latest copy, and the user chooses which version to keep.
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+#### 3.2 Sharing and revoking access
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+Sharing a whole document cannot be revoked per section. NoteCollab attaches
+permissions to **each note** (by email) and **each group**; authorisation is
+enforced server-side, so calling the API directly does not bypass it. Group access
+is dynamic: adding a member grants access to every note shared with the group
+immediately, without touching each note.
 
-### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
-#### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+#### 3.3 Data owned by the organisation
+
+For teams whose policy forbids storing data in external SaaS, NoteCollab keeps
+everything inside the deploying account: DynamoDB and S3 in `ap-southeast-1`, no
+third-party storage. The organisation backs up, deletes and exports on its own
+terms. (CloudFront caches static content and images at the edge briefly — that is
+a cache, not a storage location.)
+
+#### 3.4 Images inside notes
+
+Embedding base64 would inflate a DynamoDB item (400 KB limit). Images go to a
+private S3 bucket: the browser requests a presigned URL to upload, and views them
+through CloudFront with a signed cookie. Without the cookie the request is 403.
+
+#### Stakeholders
+
+| Stakeholder | Concern |
+|---|---|
+| Team members | Fast writing, no data loss |
+| Team lead | Knows who can read or edit what |
+| Administrator | Simple infrastructure, alerts, no servers to patch |
+| Organisation | Data stays in its own AWS account |
+
+### 4. Solution Architecture (Preliminary)
+
+![NoteCollab architecture](/images/2-Proposal/notecollab-architecture.png)
+
+> Drawn in draw.io with the official AWS icon set, stored at
+> `static/images/2-Proposal/notecollab-architecture.png`.
+
+#### AWS services
+
+| Service | Role | Why |
+|---|---|---|
+| **CloudFront** | CDN + HTTPS; three behaviours: static, `/api/*`, `/img/*` | Edge cache, free TLS, OAC, WAF attachment |
+| **AWS WAF** | Block bots, scans, brute force at the edge | Managed rule groups + per-IP rate limit |
+| **Amazon S3** | Static frontend (`out/`) and image attachments | Cheap, durable, private bucket + OAC |
+| **Amazon Cognito** | Sign-up/sign-in, issues JWTs | No custom auth to build |
+| **API Gateway (HTTP API)** | API entry point, JWT authorizer, throttling | Cheaper than REST API, built-in authorizer |
+| **AWS Lambda** | Business logic (single router) | Scale to zero |
+| **Amazon DynamoDB** | Notes, members, groups, versions, presence | On-demand, single table, TTL |
+| **CloudWatch** | Logs, metrics, 5 alarms | Built-in integration |
+| **AWS Budgets** | Cost alerting | Budget guardrail |
+| **AWS SAM + CloudFormation** | Infrastructure as code | `sam deploy` (backend) + `notecollab-edge` stack (CloudFront/WAF) |
+
+Region: **`ap-southeast-1`** (Singapore). CloudFront is global and has no region.
+
+#### Data model (single table)
+
+| Item | PK | SK |
+|---|---|---|
+| Note (with HTML content) | `NOTE#<id>` | `META` |
+| Direct member | `NOTE#<id>` | `MEMBER#<email>` |
+| "Shared with me" index | `USER#<email>` | `SHARE#<id>` |
+| Version | `NOTE#<id>` | `VER#<6 digits>` |
+| Presence (TTL) | `NOTE#<id>` | `PRESENCE#<email>` |
+| Group / member / group note | `GROUP#<gid>` | `META` / `MEMBER#` / `NOTE#` |
+| "My groups" index | `USER#<email>` | `GROUP#<gid>` |
+
+GSI1 (`OWNER#<sub>` + `updatedAt#<id>`) lists a user's notes without a scan.
+
+#### Main flows
+
+1. Open the site → CloudFront serves `index.html` from S3 (OAC).
+2. Sign in → Cognito Hosted UI → callback with `code` → exchange for `id_token` (PKCE).
+3. All note operations call `https://<cloudfront>/api/...` with a Bearer token;
+   CloudFront adds the `X-Origin-Verify` header when forwarding to API Gateway.
+4. API Gateway validates the JWT (missing/invalid → 401, never reaches Lambda);
+   Lambda checks the caller's role on the note, then reads/writes DynamoDB.
+5. Images: request a presigned URL → upload directly to S3; view via `/img/...`
+   with a signed cookie.
+6. Lambda writes logs/metrics; alarms cover 5xx, function errors, latency and
+   throttles.
+
+#### Security
+
+- S3 **blocks all public access**; only CloudFront reads through OAC +
+  `AWS:SourceArn`.
+- JWT is validated at API Gateway; `ownerId` comes from the `sub` claim, never
+  from client input.
+- Note permissions are enforced in Lambda (owner → direct member → group).
+- Images: private bucket, signed cookie (key group), 2 MB cap, content-type
+  allowlist.
+- **WAF**: three managed rule groups + 300 requests/5 min/IP rate limit;
+  `SizeRestrictions_BODY` is overridden to Count so large note saves are not
+  blocked.
+- Direct calls to `execute-api` are rejected by the `X-Origin-Verify` header
+  (a shared secret between CloudFront and the backend).
+- Content limits: title ≤ 200 chars, content ≤ 100 KB; API Gateway throttles at
+  10 req/s.
+
+#### Scalability
+
+Lambda and on-demand DynamoDB scale with traffic; CloudFront absorbs reads. The
+first limits are the account's default concurrency (1,000) and logging cost —
+both far away at small-team scale.
+
+### 5. Plan & Timeline
+
+| Week | Milestone | Deliverable |
+|---|---|---|
+| 1 | M0 | Safe account, CLI, `GET /hello` in the cloud |
+| 2 | M1 | DynamoDB + Lambda + HTTP API, note CRUD |
+| 3 | M2 | Static frontend on CloudFront calling the API |
+| 4 | M3 | Cognito + JWT authorizer, user isolation |
+| 5–6 | M4 | Editor, autosave, 409 handling |
+| 7 | M5 | Viewer/editor sharing, server-side authorisation |
+| 8 | M6a | Presence polling, version history + restore |
+| 9–10 | M8 | Image attachments, shared groups |
+| 11 | M7 | CloudWatch alarms, log retention, rate limit, budget |
+| 12 | — | WAF, signed cookies, final report, demo |
+
+Dependencies: M2 needs M1; M3 needs M2; M4 needs M3. M6a and M8 can be reordered.
+One week of buffer is reserved; if time runs short, M6a is dropped first.
+
+### 6. Budget & Cost Estimation
+
+Assumptions: 50 active users, 10,000 API requests/month, 200 MB of note data,
+2 GB egress through CloudFront.
+
+| Service | Basis | Monthly cost |
+|---|---|---|
+| **AWS WAF** | 1 web ACL (5 USD) + 4 rules (4 USD) | **9.00 USD** |
+| API Gateway | 10,000 requests | 0.01 USD |
+| Lambda | 10,000 requests, 256 MB | ~0.00 USD (free tier) |
+| DynamoDB | on-demand, < 1 GB | ~0.00–0.01 USD |
+| S3 (frontend + images) | 0.3 GB + requests | ~0.01 USD |
+| CloudFront | 2 GB egress, < 10M requests | 0.00 USD (free tier) |
+| CloudWatch Logs | ~100 MB, 7-day retention | 0.00–0.05 USD |
+| CloudWatch Alarms | 5 alarms | 0.00 USD (first 10 free) |
+| Cognito | < 10,000 MAU | 0.00 USD |
+| AWS Budgets | 1 budget | 0.00 USD |
+| **Total** | | **≈ 9.05–9.15 USD** |
+
+Notes:
+
+- **WAF is the largest fixed cost** and accounts for almost the entire bill —
+  exactly the "fixed cost dominates at small scale" effect.
+- The budget is set to **15 USD** for headroom; crossing it can trigger
+  budget-linked guardrails (SCPs) that affect Lambda.
+- From 1 Feb 2027 WAF moves to resource-based pricing (~7.30 USD/month) plus
+  requests, slightly lowering the total.
+
+**Development cost:** infrastructure during development stays inside the free
+tier (~0 USD); tooling (VS Code, draw.io, Git) 0 USD; optional custom domain
+~12 USD/year.
+
+**Cost optimisation:** request-priced services only; 7-day log retention; no NAT
+Gateway, RDS or ECS; delete unused resources after each experiment.
+
+### 7. Risks & Mitigations
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| Overspending by enabling an expensive service (NAT, RDS) | Low | High | Budget + invoice checks; deny-list of expensive services |
+| Budget guardrail blocks Lambda near the threshold | Medium | High | 15 USD budget; watch the forecast before demos |
+| WAF blocks legitimate traffic (large bodies, false positives) | Medium | High | Override `SizeRestrictions_BODY` to Count; re-test note saves > 8 KB after rule changes |
+| CloudFront/WAF misconfiguration returns 403 | Medium | High | Pre-demo checklist; read `X-Cache` and `x-amzn-*` headers |
+| Conflicts not detected | Low | Medium | `ConditionExpression` in DynamoDB, not in app code |
+| Cognito callback/PKCE misconfiguration | Medium | Medium | Declare both callback URLs with and without trailing slash |
+| Cross-user data leak through a logic bug | Low | High | Two-account tests before each release; every query scoped to owner/permission |
+| Schedule slip while learning new tools | Medium | Medium | Milestones have exit criteria; drop M6a first |
+
+**Fallback:** rebuild the stack with `sam deploy` from the template; if cost looks
+abnormal, delete the stack (demo data is recreatable); if time runs short,
+prioritise M0–M5 (enough for a complete demo).

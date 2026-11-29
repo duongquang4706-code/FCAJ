@@ -1,31 +1,28 @@
 ---
-title: "Blog 2"
-date: 2024-01-01
-weight: 1
+title: "Blog 2 - Serverless is cheap because of the architecture, not the free tier"
+date: 2026-11-27
+weight: 2
 chapter: false
-pre: " <b> 3.2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Note:** The information below is for reference purposes only. Please **do not copy verbatim** for your report, including this warning.
-{{% /notice %}}
 
-# SESSION POLICIES IN AMAZON EKS POD IDENTITY
+# Blog 2: Serverless is cheap because of the architecture, not the free tier
 
-Amazon EKS Pod Identity has recently added the session policies feature, allowing you to narrow IAM permissions flexibly and precisely for each pod without needing to create many separate IAM roles. This is an important step forward that helps apply the principle of least privilege more effectively in large-scale Kubernetes environments.
+### Post
 
-Key points to know:
+- **Community:** AWS Study Group VN (Facebook)
+- [**Link:**](https://www.facebook.com/groups/awsstudygroupfcj/posts/2350185095746449)
 
-* A session policy is an inline IAM policy specified when creating or updating a Pod Identity association.
-* Effective permissions = intersection between the IAM role permissions and the session policy → the session policy can only narrow permissions, not expand them.
-* Helps avoid over-permissioning when reusing a single IAM role for multiple workloads with different needs.
-* Supports both same-account and cross-account (via IAM role chaining).
-* Significantly reduces the number of IAM roles that need to be managed, helping avoid hitting IAM quota limits in large clusters.
-* Easily configured through the AWS Management Console, AWS CLI, or AWS SDK when creating an association between a Kubernetes ServiceAccount and an IAM role.
+### Summary
 
-This feature is especially useful when you have many applications running on the same IAM role but need different permission restrictions (for example: one pod only reads a specific S3 bucket, another pod only calls certain APIs).
+- Prices come from the Price List API, not copied tables: API Gateway 1.25 USD/million requests, Lambda 0.20 USD/million.
+- Without any free tier: 1/10/100 users cost about 0.50 / 0.53 / 0.78 USD per month — mostly fixed cost.
+- Always-free (Lambda, CloudFront, 10 CloudWatch alarms) versus 12-month free tier (API Gateway, S3).
+- Three cost traps: CloudWatch Logs ingest, CloudFront egress, DynamoDB on-demand without request free tier.
+- WAF is the largest fixed cost once the app is public: 9 USD/month (ACL + 4 rules), enabled at the right time.
+- Cheap is not free, and cheap is not secure.
 
-...Image...
+### What I learned
 
-...Link...
-
-...Guide...
+- Estimates must use real prices and real usage.
+- At small scale, fixed costs dominate the bill.
+- Adding a security service is a cost decision, not only a technical one.

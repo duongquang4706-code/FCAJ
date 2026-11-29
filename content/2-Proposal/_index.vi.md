@@ -1,108 +1,253 @@
 ---
 title: "Bản đề xuất"
-date: 2024-01-01
+date: 2026-11-28
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
-{{% notice warning %}}
-⚠️ **Lưu ý:** Các thông tin dưới đây chỉ nhằm mục đích tham khảo, vui lòng **không sao chép nguyên văn** cho bài báo cáo của bạn kể cả warning này.
-{{% /notice %}}
 
-Tại phần này, bạn cần tóm tắt các nội dung trong workshop mà bạn **dự tính** sẽ làm.
+# NoteCollab
+## Ứng dụng ghi chú cộng tác serverless trên AWS
 
-# IoT Weather Platform for Lab Research  
-## Giải pháp AWS Serverless hợp nhất cho giám sát thời tiết thời gian thực  
+### 1. Tổng quan bài toán / giải pháp
 
-### 1. Tóm tắt điều hành  
-IoT Weather Platform được thiết kế dành cho nhóm *ITea Lab* tại TP. Hồ Chí Minh nhằm nâng cao khả năng thu thập và phân tích dữ liệu thời tiết. Nền tảng hỗ trợ tối đa 5 trạm thời tiết, có khả năng mở rộng lên 10–15 trạm, sử dụng thiết bị biên Raspberry Pi kết hợp cảm biến ESP32 để truyền dữ liệu qua MQTT. Nền tảng tận dụng các dịch vụ AWS Serverless để cung cấp giám sát thời gian thực, phân tích dự đoán và tiết kiệm chi phí, với quyền truy cập giới hạn cho 5 thành viên phòng lab thông qua Amazon Cognito.  
+NoteCollab là ứng dụng web ghi chú cho nhóm nhỏ (5–50 người), chạy hoàn toàn trên
+dịch vụ serverless của AWS. Người dùng đăng nhập bằng tài khoản riêng, tạo ghi
+chú có định dạng, chia sẻ cho thành viên khác với vai trò *người xem* hoặc *người
+sửa*, đính kèm ảnh, xem lại lịch sử phiên bản và chia sẻ theo nhóm.
 
-### 2. Tuyên bố vấn đề  
-*Vấn đề hiện tại*  
-Các trạm thời tiết hiện tại yêu cầu thu thập dữ liệu thủ công, khó quản lý khi có nhiều trạm. Không có hệ thống tập trung cho dữ liệu hoặc phân tích thời gian thực, và các nền tảng bên thứ ba thường tốn kém và quá phức tạp.  
+**Bài toán.** Nhóm nhỏ cần một nơi ghi chú chung, nhưng ba việc sau thường bị làm
+ẩu: (1) hai người sửa cùng lúc thì người lưu sau ghi đè người trước; (2) chia sẻ
+theo cả tài liệu thay vì từng ghi chú, khó thu hồi quyền; (3) dữ liệu nằm ở dịch
+vụ bên thứ ba, tổ chức không kiểm soát được vòng đời của nó.
 
-*Giải pháp*  
-Nền tảng sử dụng AWS IoT Core để tiếp nhận dữ liệu MQTT, AWS Lambda và API Gateway để xử lý, Amazon S3 để lưu trữ (bao gồm data lake), và AWS Glue Crawlers cùng các tác vụ ETL để trích xuất, chuyển đổi, tải dữ liệu từ S3 data lake sang một S3 bucket khác để phân tích. AWS Amplify với Next.js cung cấp giao diện web, và Amazon Cognito đảm bảo quyền truy cập an toàn. Tương tự như Thingsboard và CoreIoT, người dùng có thể đăng ký thiết bị mới và quản lý kết nối, nhưng nền tảng này hoạt động ở quy mô nhỏ hơn và phục vụ mục đích sử dụng nội bộ. Các tính năng chính bao gồm bảng điều khiển thời gian thực, phân tích xu hướng và chi phí vận hành thấp.  
+**Giải pháp.** Một prototype chạy được, giải quyết đúng ba việc trên ở tầng server:
 
-*Lợi ích và hoàn vốn đầu tư (ROI)*  
-Giải pháp tạo nền tảng cơ bản để các thành viên phòng lab phát triển một nền tảng IoT lớn hơn, đồng thời cung cấp nguồn dữ liệu cho những người nghiên cứu AI phục vụ huấn luyện mô hình hoặc phân tích. Nền tảng giảm bớt báo cáo thủ công cho từng trạm thông qua hệ thống tập trung, đơn giản hóa quản lý và bảo trì, đồng thời cải thiện độ tin cậy dữ liệu. Chi phí hàng tháng ước tính 0,66 USD (theo AWS Pricing Calculator), tổng cộng 7,92 USD cho 12 tháng. Tất cả thiết bị IoT đã được trang bị từ hệ thống trạm thời tiết hiện tại, không phát sinh chi phí phát triển thêm. Thời gian hoàn vốn 6–12 tháng nhờ tiết kiệm đáng kể thời gian thao tác thủ công.  
+- **Chống ghi đè**: mỗi ghi chú có `version`; khi lưu, client gửi
+  `expectedVersion`, DynamoDB kiểm bằng `ConditionExpression`. Lệch version →
+  **409 Conflict** kèm bản mới nhất để người dùng quyết định.
+- **Phân quyền theo từng ghi chú**: `viewer`/`editor` cho từng người, và vai trò
+  theo nhóm. Quyền được kiểm **trong Lambda** ở mọi thao tác, không chỉ ẩn nút.
+- **Dữ liệu thuộc tổ chức**: toàn bộ nằm trong DynamoDB và S3 của chính AWS
+  account triển khai. Hạ tầng là code: backend bằng SAM, phần edge
+  (CloudFront + WAF + function + OAC + key group) bằng CloudFormation, nên dựng
+  lại được bằng hai lệnh.
 
-### 3. Kiến trúc giải pháp  
-Nền tảng áp dụng kiến trúc AWS Serverless để quản lý dữ liệu từ 5 trạm dựa trên Raspberry Pi, có thể mở rộng lên 15 trạm. Dữ liệu được tiếp nhận qua AWS IoT Core, lưu trữ trong S3 data lake và xử lý bởi AWS Glue Crawlers và ETL jobs để chuyển đổi và tải vào một S3 bucket khác cho mục đích phân tích. Lambda và API Gateway xử lý bổ sung, trong khi Amplify với Next.js cung cấp bảng điều khiển được bảo mật bởi Cognito.  
+Ngoài ba điểm trên, bản hiện tại còn có: lịch sử 30 phiên bản + khôi phục, ảnh
+đính kèm (tối đa 2 MB), nhóm chia sẻ, và presence dạng polling 10 giây (biết ai
+đang mở ghi chú — không phải realtime).
 
-![IoT Weather Station Architecture](/images/2-Proposal/edge_architecture.jpeg)
+### 2. Mục tiêu & phạm vi
 
-![IoT Weather Platform Architecture](/images/2-Proposal/platform_architecture.jpeg)
+#### Mục tiêu
 
-*Dịch vụ AWS sử dụng*  
-- *AWS IoT Core*: Tiếp nhận dữ liệu MQTT từ 5 trạm, mở rộng lên 15.  
-- *AWS Lambda*: Xử lý dữ liệu và kích hoạt Glue jobs (2 hàm).  
-- *Amazon API Gateway*: Giao tiếp với ứng dụng web.  
-- *Amazon S3*: Lưu trữ dữ liệu thô (data lake) và dữ liệu đã xử lý (2 bucket).  
-- *AWS Glue*: Crawlers lập chỉ mục dữ liệu, ETL jobs chuyển đổi và tải dữ liệu.  
-- *AWS Amplify*: Lưu trữ giao diện web Next.js.  
-- *Amazon Cognito*: Quản lý quyền truy cập cho người dùng phòng lab.  
+| Loại | Mục tiêu |
+|---|---|
+| Chức năng | CRUD ghi chú; autosave; chống ghi đè; chia sẻ viewer/editor; nhóm; ảnh; lịch sử phiên bản |
+| Kỹ thuật | Serverless thuần (không server chạy 24/7); hạ tầng là code; mọi thao tác ghi đều kiểm quyền ở server |
+| Vận hành | Giám sát bằng CloudWatch (5 alarm); log retention 7 ngày; có budget và WAF |
+| Học tập | Đi hết vòng đời: thiết kế → triển khai → kiểm thử → vận hành → kiểm soát chi phí |
 
-*Thiết kế thành phần*  
-- *Thiết bị biên*: Raspberry Pi thu thập và lọc dữ liệu cảm biến, gửi tới IoT Core.  
-- *Tiếp nhận dữ liệu*: AWS IoT Core nhận tin nhắn MQTT từ thiết bị biên.  
-- *Lưu trữ dữ liệu*: Dữ liệu thô lưu trong S3 data lake; dữ liệu đã xử lý lưu ở một S3 bucket khác.  
-- *Xử lý dữ liệu*: AWS Glue Crawlers lập chỉ mục dữ liệu; ETL jobs chuyển đổi để phân tích.  
-- *Giao diện web*: AWS Amplify lưu trữ ứng dụng Next.js cho bảng điều khiển và phân tích thời gian thực.  
-- *Quản lý người dùng*: Amazon Cognito giới hạn 5 tài khoản hoạt động.  
+#### Trong phạm vi
 
-### 4. Triển khai kỹ thuật  
-*Các giai đoạn triển khai*  
-Dự án gồm 2 phần — thiết lập trạm thời tiết biên và xây dựng nền tảng thời tiết — mỗi phần trải qua 4 giai đoạn:  
-1. *Nghiên cứu và vẽ kiến trúc*: Nghiên cứu Raspberry Pi với cảm biến ESP32 và thiết kế kiến trúc AWS Serverless (1 tháng trước kỳ thực tập).  
-2. *Tính toán chi phí và kiểm tra tính khả thi*: Sử dụng AWS Pricing Calculator để ước tính và điều chỉnh (Tháng 1).  
-3. *Điều chỉnh kiến trúc để tối ưu chi phí/giải pháp*: Tinh chỉnh (ví dụ tối ưu Lambda với Next.js) để đảm bảo hiệu quả (Tháng 2).  
-4. *Phát triển, kiểm thử, triển khai*: Lập trình Raspberry Pi, AWS services với CDK/SDK và ứng dụng Next.js, sau đó kiểm thử và đưa vào vận hành (Tháng 2–3).  
+- Web app cho desktop/mobile browser; một region `ap-southeast-1`.
+- Đăng nhập Cognito (Hosted UI, authorization code + PKCE).
+- Chia sẻ theo email và theo nhóm; hai vai trò viewer/editor.
+- Ảnh đính kèm lưu S3 private, hiển thị qua CloudFront.
 
-*Yêu cầu kỹ thuật*  
-- *Trạm thời tiết biên*: Cảm biến (nhiệt độ, độ ẩm, lượng mưa, tốc độ gió), vi điều khiển ESP32, Raspberry Pi làm thiết bị biên. Raspberry Pi chạy Raspbian, sử dụng Docker để lọc dữ liệu và gửi 1 MB/ngày/trạm qua MQTT qua Wi-Fi.  
-- *Nền tảng thời tiết*: Kiến thức thực tế về AWS Amplify (lưu trữ Next.js), Lambda (giảm thiểu do Next.js xử lý), AWS Glue (ETL), S3 (2 bucket), IoT Core (gateway và rules), và Cognito (5 người dùng). Sử dụng AWS CDK/SDK để lập trình (ví dụ IoT Core rules tới S3). Next.js giúp giảm tải Lambda cho ứng dụng web fullstack.  
+#### Ngoài phạm vi (đã cân nhắc, không làm)
 
-### 5. Lộ trình & Mốc triển khai  
-- *Trước thực tập (Tháng 0)*: 1 tháng lên kế hoạch và đánh giá trạm cũ.  
-- *Thực tập (Tháng 1–3)*:  
-    - Tháng 1: Học AWS và nâng cấp phần cứng.  
-    - Tháng 2: Thiết kế và điều chỉnh kiến trúc.  
-    - Tháng 3: Triển khai, kiểm thử, đưa vào sử dụng.  
-- *Sau triển khai*: Nghiên cứu thêm trong vòng 1 năm.  
+- Realtime bằng WebSocket/CRDT — presence chỉ là polling; autosave + 409 đủ an
+  toàn dữ liệu.
+- Ứng dụng mobile native, thông báo email/push.
+- Đa tổ chức (multi-tenant), SSO doanh nghiệp, phân quyền theo phòng ban.
+- Chỉnh sửa offline, đồng bộ hai chiều.
 
-### 6. Ước tính ngân sách  
-Có thể xem chi phí trên [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01)  
-Hoặc tải [tệp ước tính ngân sách](../attachments/budget_estimation.pdf).  
+#### Chỉ số thành công
 
-*Chi phí hạ tầng*  
-- AWS Lambda: 0,00 USD/tháng (1.000 request, 512 MB lưu trữ).  
-- S3 Standard: 0,15 USD/tháng (6 GB, 2.100 request, 1 GB quét).  
-- Truyền dữ liệu: 0,02 USD/tháng (1 GB vào, 1 GB ra).  
-- AWS Amplify: 0,35 USD/tháng (256 MB, request 500 ms).  
-- Amazon API Gateway: 0,01 USD/tháng (2.000 request).  
-- AWS Glue ETL Jobs: 0,02 USD/tháng (2 DPU).  
-- AWS Glue Crawlers: 0,07 USD/tháng (1 crawler).  
-- MQTT (IoT Core): 0,08 USD/tháng (5 thiết bị, 45.000 tin nhắn).  
+| Chỉ số | Mục tiêu |
+|---|---|
+| Độ trễ API (p95) | < 300 ms |
+| Tỉ lệ lỗi 5xx | < 1% |
+| Chi phí hạ tầng/tháng | < 15 USD (đã gồm WAF ~9 USD) |
+| Rò rỉ dữ liệu giữa hai người dùng | 0 |
+| Thời gian dựng lại toàn bộ từ template | < 15 phút |
 
-*Tổng*: 0,7 USD/tháng, 8,40 USD/12 tháng  
-- *Phần cứng*: 265 USD một lần (Raspberry Pi 5 và cảm biến).  
+### 3. Vấn đề cần giải quyết
 
-### 7. Đánh giá rủi ro  
-*Ma trận rủi ro*  
-- Mất mạng: Ảnh hưởng trung bình, xác suất trung bình.  
-- Hỏng cảm biến: Ảnh hưởng cao, xác suất thấp.  
-- Vượt ngân sách: Ảnh hưởng trung bình, xác suất thấp.  
+#### 3.1 Hai người sửa cùng một ghi chú
 
-*Chiến lược giảm thiểu*  
-- Mạng: Lưu trữ cục bộ trên Raspberry Pi với Docker.  
-- Cảm biến: Kiểm tra định kỳ, dự phòng linh kiện.  
-- Chi phí: Cảnh báo ngân sách AWS, tối ưu dịch vụ.  
+Cách dễ là "ai lưu sau thì thắng". Với ghi chú, cách đó mất dữ liệu âm thầm.
+NoteCollab dùng **optimistic concurrency**: mỗi lần lưu kèm `expectedVersion`,
+DynamoDB từ chối nếu version đã đổi. Client nhận 409, hiện bản mới nhất và để
+người dùng chọn giữ bản của mình hay lấy bản kia.
 
-*Kế hoạch dự phòng*  
-- Quay lại thu thập thủ công nếu AWS gặp sự cố.  
-- Sử dụng CloudFormation để khôi phục cấu hình liên quan đến chi phí.  
+#### 3.2 Chia sẻ và thu hồi quyền
 
-### 8. Kết quả kỳ vọng  
-*Cải tiến kỹ thuật*: Dữ liệu và phân tích thời gian thực thay thế quy trình thủ công. Có thể mở rộng tới 10–15 trạm.  
-*Giá trị dài hạn*: Nền tảng dữ liệu 1 năm cho nghiên cứu AI, có thể tái sử dụng cho các dự án tương lai.
+Chia sẻ theo cả tài liệu thì không thu hồi được từng phần. NoteCollab gắn quyền
+vào **từng ghi chú** (theo email) và **từng nhóm**; quyền được kiểm ở server nên
+gọi thẳng API cũng không vượt được. Nhóm dùng quyền động: thêm người vào nhóm là
+người đó thấy ghi chú ngay, không phải cấp lại quyền cho từng ghi chú.
+
+#### 3.3 Dữ liệu thuộc về tổ chức
+
+Với nhóm có quy định dữ liệu phải nằm trong AWS account của mình, dùng SaaS bên
+ngoài là không được phép. NoteCollab giữ toàn bộ dữ liệu trong account triển
+khai: DynamoDB và S3 ở `ap-southeast-1`, không có dịch vụ lưu trữ của bên thứ ba.
+Tổ chức tự backup, tự xoá, tự export. (CloudFront có cache nội dung tĩnh/ảnh ở
+edge trong thời gian ngắn — đây là cache, không phải nơi lưu dữ liệu.)
+
+#### 3.4 Ảnh trong ghi chú
+
+Nhúng base64 vào nội dung sẽ phình item DynamoDB (giới hạn 400 KB). NoteCollab
+đẩy ảnh sang S3 private: trình duyệt xin presigned URL để upload, xem qua
+CloudFront với signed cookie. Không có cookie thì 403.
+
+#### Các bên liên quan
+
+| Bên | Mối quan tâm |
+|---|---|
+| Thành viên nhóm | Soạn nhanh, không mất dữ liệu |
+| Trưởng nhóm | Biết ai được xem/sửa gì |
+| Quản trị viên | Hạ tầng đơn giản, có cảnh báo, không có server để vá |
+| Tổ chức | Dữ liệu nằm trong account của mình |
+
+### 4. Kiến trúc giải pháp sơ bộ
+
+![Kiến trúc NoteCollab](/images/2-Proposal/notecollab-architecture.png)
+
+> Sơ đồ vẽ bằng draw.io với bộ icon chính thức của AWS, lưu tại
+> `static/images/2-Proposal/notecollab-architecture.png`.
+
+#### Dịch vụ sử dụng
+
+| Dịch vụ | Vai trò | Lý do chọn |
+|---|---|---|
+| **CloudFront** | CDN + HTTPS; 3 behavior: tĩnh, `/api/*`, `/img/*` | Cache edge, TLS miễn phí, OAC, gắn WAF |
+| **AWS WAF** | Chặn bot/scan/brute-force ở edge | Managed rules + rate-limit theo IP |
+| **Amazon S3** | Frontend tĩnh (`out/`) và ảnh đính kèm | Rẻ, bền, bucket private + OAC |
+| **Amazon Cognito** | Đăng ký/đăng nhập, phát JWT | Không phải tự viết auth |
+| **API Gateway (HTTP API)** | Cửa vào API, JWT authorizer, throttle | Rẻ hơn REST API, authorizer tích hợp |
+| **AWS Lambda** | Xử lý nghiệp vụ (một router) | Scale-to-zero |
+| **Amazon DynamoDB** | Notes, thành viên, nhóm, phiên bản, presence | On-demand, single-table, TTL |
+| **CloudWatch** | Logs, metrics, 5 alarm | Tích hợp sẵn |
+| **AWS Budgets** | Cảnh báo chi phí | Chốt chặn ngân sách |
+| **AWS SAM** | Hạ tầng dưới dạng code | `sam deploy` dựng lại toàn bộ |
+
+Region: **`ap-southeast-1`** (Singapore). CloudFront là dịch vụ global nên không
+thuộc region nào.
+
+#### Thiết kế dữ liệu (một bảng)
+
+| Item | PK | SK |
+|---|---|---|
+| Ghi chú (kèm nội dung HTML) | `NOTE#<id>` | `META` |
+| Thành viên trực tiếp | `NOTE#<id>` | `MEMBER#<email>` |
+| Index "chia sẻ cho tôi" | `USER#<email>` | `SHARE#<id>` |
+| Phiên bản | `NOTE#<id>` | `VER#<6 chữ số>` |
+| Presence (có TTL) | `NOTE#<id>` | `PRESENCE#<email>` |
+| Nhóm / thành viên / note của nhóm | `GROUP#<gid>` | `META` / `MEMBER#` / `NOTE#` |
+| Index "nhóm của tôi" | `USER#<email>` | `GROUP#<gid>` |
+
+GSI1 (`OWNER#<sub>` + `updatedAt#<id>`) dùng để lấy danh sách ghi chú của mình mà
+không scan.
+
+#### Luồng chính
+
+1. Mở trang → CloudFront trả `index.html` từ S3 (OAC).
+2. Đăng nhập → Cognito Hosted UI → callback kèm `code` → đổi lấy `id_token` (PKCE).
+3. Mọi thao tác ghi chú gọi `https://<cloudfront>/api/...` kèm Bearer token;
+   CloudFront thêm header `X-Origin-Verify` khi gọi API Gateway.
+4. API Gateway kiểm JWT (sai/thiếu → 401, không vào Lambda); Lambda kiểm quyền
+   trên từng ghi chú rồi đọc/ghi DynamoDB.
+5. Ảnh: xin presigned URL → upload thẳng S3; xem qua `/img/...` với signed cookie.
+6. Lambda ghi log/metrics; alarm báo lỗi 5xx, lỗi hàm, latency, throttle.
+
+#### Bảo mật
+
+- S3 **chặn toàn bộ public access**; chỉ CloudFront đọc qua OAC + `AWS:SourceArn`.
+- JWT xác thực tại API Gateway; `ownerId` lấy từ claim `sub`, không tin client.
+- Quyền ghi chú kiểm trong Lambda (chủ → thành viên → nhóm).
+- Ảnh: bucket private, signed cookie (key group), trần 2 MB, allowlist content-type.
+- **WAF**: 3 managed rule group + rate-limit 300 request/5 phút/IP; rule
+  `SizeRestrictions_BODY` hạ về Count để không chặn lưu ghi chú lớn.
+- Gọi thẳng `execute-api` bị chặn bởi header `X-Origin-Verify` (shared secret
+  giữa CloudFront và backend).
+- Giới hạn nội dung: title ≤ 200 ký tự, content ≤ 100 KB; API Gateway throttle
+  10 req/s.
+
+#### Khả năng mở rộng
+
+Lambda và DynamoDB on-demand tự scale; CloudFront hấp thụ tải đọc. Nút thắt đầu
+tiên là concurrency mặc định của account (1.000) và chi phí log — cả hai còn xa
+với quy mô nhóm nhỏ.
+
+### 5. Kế hoạch & Timeline thực hiện
+
+| Tuần | Mốc | Sản phẩm bàn giao |
+|---|---|---|
+| 1 | M0 | Tài khoản an toàn, CLI, `GET /hello` trên cloud |
+| 2 | M1 | DynamoDB + Lambda + HTTP API, CRUD ghi chú |
+| 3 | M2 | Frontend tĩnh trên CloudFront gọi được API |
+| 4 | M3 | Cognito + JWT authorizer, cách ly người dùng |
+| 5–6 | M4 | Editor, autosave, xử lý 409 |
+| 7 | M5 | Chia sẻ viewer/editor, kiểm quyền trong Lambda |
+| 8 | M6a | Presence polling, lịch sử phiên bản + khôi phục |
+| 9–10 | M8 | Ảnh đính kèm, nhóm chia sẻ |
+| 11 | M7 | CloudWatch alarm, log retention, rate limit, budget |
+| 12 | — | WAF, signed cookie, hoàn thiện báo cáo, demo |
+
+Phụ thuộc: M2 cần M1; M3 cần M2; M4 cần M3. M6a và M8 có thể đổi thứ tự. Dự
+phòng 1 tuần cho rủi ro phát sinh; nếu trượt, cắt M6a trước.
+
+### 6. Bảng dự toán ngân sách & chi phí
+
+Giả định: 50 người dùng hoạt động, 10.000 request API/tháng, 200 MB dữ liệu ghi
+chú, 2 GB truyền ra qua CloudFront.
+
+| Dịch vụ | Cách tính | Chi phí/tháng |
+|---|---|---|
+| **AWS WAF** | 1 web ACL (5 USD) + 4 rule (4 USD) | **9,00 USD** |
+| API Gateway | 10.000 request | 0,01 USD |
+| Lambda | 10.000 request, 256 MB | ~0,00 USD (free tier) |
+| DynamoDB | on-demand, < 1 GB | ~0,00–0,01 USD |
+| S3 (frontend + ảnh) | 0,3 GB + request | ~0,01 USD |
+| CloudFront | 2 GB ra, < 10M request | 0,00 USD (free tier) |
+| CloudWatch Logs | ~100 MB, retention 7 ngày | 0,00–0,05 USD |
+| CloudWatch Alarms | 5 alarm | 0,00 USD (10 alarm đầu miễn phí) |
+| Cognito | < 10.000 MAU | 0,00 USD |
+| AWS Budgets | 1 budget | 0,00 USD |
+| **Tổng** | | **≈ 9,05–9,15 USD** |
+
+Ghi chú:
+
+- **WAF là khoản cố định lớn nhất** và chiếm gần như toàn bộ hoá đơn — đúng với
+  nhận xét "ở quy mô nhỏ, chi phí cố định chiếm ưu thế".
+- Budget đặt **15 USD** để có khoảng an toàn; vượt ngưỡng có thể kích hoạt
+  guardrail ngân sách (SCP) và ảnh hưởng Lambda.
+- Từ 01/02/2027 WAF chuyển sang tính theo resource (~7,30 USD/tháng) + request,
+  tổng sẽ giảm nhẹ.
+
+**Chi phí phát triển:** hạ tầng giai đoạn phát triển nằm trong free tier (gần 0
+USD); công cụ (VS Code, draw.io, Git) 0 USD; tên miền riêng (tuỳ chọn) ~12
+USD/năm.
+
+**Tối ưu:** chỉ dùng dịch vụ trả theo request; log retention 7 ngày; không dùng
+NAT Gateway/RDS/ECS; xoá tài nguyên không dùng sau mỗi lần thử.
+
+### 7. Rủi ro & phương án giảm thiểu
+
+| Rủi ro | Khả năng | Tác động | Giảm thiểu |
+|---|---|---|---|
+| Vượt ngân sách do bật dịch vụ đắt (NAT, RDS) | Thấp | Cao | Budget + kiểm hoá đơn; danh sách đen dịch vụ đắt |
+| Guardrail ngân sách chặn Lambda khi chạm ngưỡng | Trung bình | Cao | Budget 15 USD; theo dõi forecast trước demo |
+| WAF chặn nhầm (body lớn, false positive) | Trung bình | Cao | Override `SizeRestrictions_BODY` → Count; test lưu note > 8 KB sau mỗi lần đổi rule |
+| CloudFront/WAF cấu hình sai → site 403 | Trung bình | Cao | Checklist trước demo; kiểm tra header `X-Cache`, `x-amzn-*` |
+| Xung đột dữ liệu không được phát hiện | Thấp | Trung bình | `ConditionExpression` ở DynamoDB, không kiểm ở app |
+| Cognito sai callback/PKCE | Trung bình | Trung bình | Khai báo chính xác cả URL có/không `/` |
+| Lộ dữ liệu giữa hai người dùng do lỗi logic | Thấp | Cao | Test 2 tài khoản trước mỗi release; mọi truy vấn scope theo chủ/quyền |
+| Trễ tiến độ do học công cụ mới | Trung bình | Trung bình | Mốc có tiêu chí rõ; cắt M6a nếu trượt |
+
+**Dự phòng:** dựng lại stack bằng `sam deploy` từ template; nếu chi phí tăng bất
+thường thì xoá stack (dữ liệu demo tạo lại được); nếu hết thời gian, ưu tiên
+M0–M5 (đủ demo sản phẩm hoàn chỉnh).
