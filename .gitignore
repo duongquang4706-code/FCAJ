@@ -1,1 +1,9 @@
 public/*
+
+# Hugo build/resource cache
+resources/_gen/
+.hugo_build.lock
+
+# OS / editor junk
+.DS_Store
+Thumbs.db

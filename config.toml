@@ -1,4 +1,6 @@
-baseURL = "https://workshop-sample.awsfcaj.com/"
+# GitHub Pages project site: https://<user>.github.io/<repo>/
+# Nếu sau này gắn custom domain, đổi lại thành "https://ten-mien-cua-ban/"
+baseURL = "https://duongquang4706-code.github.io/FCAJ/"
 relativeURLs = false
 canonifyURLs = false
 defaultContentLanguage = "en"
