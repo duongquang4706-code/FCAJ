@@ -8,39 +8,22 @@ pre: " <b> 5.3. </b> "
 
 ### Diagram
 
-```
-User / Browser
-        │ HTTPS
-        ▼
-   AWS WAF  (managed rules + rate limit 300/5 min/IP)
-        │
-        ▼
- Amazon CloudFront  (global, 3 behaviours)
-        ├── /*      → S3 frontend (private, OAC) + Function rewrite index.html
-        ├── /api/*  → API Gateway HTTP API (JWT) → Lambda → DynamoDB
-        └── /img/*  → S3 images (private, OAC) + signed cookie, 302
-
- Amazon Cognito Hosted UI ──JWT──► API Gateway
- CloudWatch (logs, metrics, 5 alarms) ──► SNS ──► Email
-```
-
-The AWS-standard diagram (official icons) lives in the project's draw.io file;
-export a PNG to `static/images/5-Workshop/architecture.png` if you want to embed it.
+![Kiến trúc NoteCollab](/images/2-Proposal/notecollab-architecture.png)
 
 ### Services and why
 
-| Service | Role | Why |
-|---|---|---|
-| AWS WAF | Block bots/scans, per-IP rate limit | Managed rules, attaches to CloudFront |
-| CloudFront | CDN, HTTPS, routes 3 paths | Free TLS, edge cache, OAC, WAF |
-| Amazon S3 | Static frontend and images | Cheap, durable, private + OAC |
-| Amazon Cognito | Sign-in, issues JWTs | No custom auth, Hosted UI |
-| API Gateway (HTTP API) | API entry, JWT authorizer, throttling | Cheaper than REST API, built-in authorizer |
-| AWS Lambda | Business logic (one router) | Scale to zero |
-| Amazon DynamoDB | Notes, members, groups, versions, presence | On-demand, one table, TTL |
-| CloudWatch | Logs, metrics, alarms, dashboard | Built-in, no agent |
-| AWS Budgets | Cost alerts | Budget guardrail |
-| AWS SAM + CloudFormation | Infrastructure as code | Backend and edge are reproducible |
+| Service                  | Role                                       | Why                                        |
+| ------------------------ | ------------------------------------------ | ------------------------------------------ |
+| AWS WAF                  | Block bots/scans, per-IP rate limit        | Managed rules, attaches to CloudFront      |
+| CloudFront               | CDN, HTTPS, routes 3 paths                 | Free TLS, edge cache, OAC, WAF             |
+| Amazon S3                | Static frontend and images                 | Cheap, durable, private + OAC              |
+| Amazon Cognito           | Sign-in, issues JWTs                       | No custom auth, Hosted UI                  |
+| API Gateway (HTTP API)   | API entry, JWT authorizer, throttling      | Cheaper than REST API, built-in authorizer |
+| AWS Lambda               | Business logic (one router)                | Scale to zero                              |
+| Amazon DynamoDB          | Notes, members, groups, versions, presence | On-demand, one table, TTL                  |
+| CloudWatch               | Logs, metrics, alarms, dashboard           | Built-in, no agent                         |
+| AWS Budgets              | Cost alerts                                | Budget guardrail                           |
+| AWS SAM + CloudFormation | Infrastructure as code                     | Backend and edge are reproducible          |
 
 ### Data flow
 
@@ -75,15 +58,15 @@ emits per-rule metrics.
 
 ### Data model (single table)
 
-| Item | PK | SK |
-|---|---|---|
-| Note (with HTML) | `NOTE#<id>` | `META` |
-| Direct member | `NOTE#<id>` | `MEMBER#<email>` |
-| "Shared with me" index | `USER#<email>` | `SHARE#<id>` |
-| Version | `NOTE#<id>` | `VER#<6 digits>` |
-| Presence (TTL 45s) | `NOTE#<id>` | `PRESENCE#<email>` |
-| Group / member / group note | `GROUP#<gid>` | `META` / `MEMBER#` / `NOTE#` |
-| "My groups" index | `USER#<email>` | `GROUP#<gid>` |
+| Item                        | PK             | SK                           |
+| --------------------------- | -------------- | ---------------------------- |
+| Note (with HTML)            | `NOTE#<id>`    | `META`                       |
+| Direct member               | `NOTE#<id>`    | `MEMBER#<email>`             |
+| "Shared with me" index      | `USER#<email>` | `SHARE#<id>`                 |
+| Version                     | `NOTE#<id>`    | `VER#<6 digits>`             |
+| Presence (TTL 45s)          | `NOTE#<id>`    | `PRESENCE#<email>`           |
+| Group / member / group note | `GROUP#<gid>`  | `META` / `MEMBER#` / `NOTE#` |
+| "My groups" index           | `USER#<email>` | `GROUP#<gid>`                |
 
 GSI1 (`OWNER#<sub>` + `updatedAt#<id>`) lists a user's notes without a scan.
 
