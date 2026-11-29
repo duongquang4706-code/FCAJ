@@ -1,0 +1,44 @@
+name: Deploy Hugo site to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# Only one deploy at a time, cancel the older run if a new commit arrives.
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v2
+        with:
+          hugo-version: "0.169.0"
+          extended: true
+
+      - name: Build website
+        run: hugo --minify --gc --environment production
+
+      - name: Deploy to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./public
+          publish_branch: gh-pages
+          # force_orphan: mỗi lần deploy tạo lại nhánh gh-pages từ đầu.
+          # Nếu dùng custom domain thì BẮT BUỘC khai báo cname bên dưới,
+          # vì force_orphan sẽ xoá file CNAME cũ trên nhánh gh-pages.
+          force_orphan: true
+          # cname: workshop-sample.awsfcaj.com
