@@ -3,9 +3,8 @@ title: "Blog 3 - S3 private + CloudFront: 5 lỗi 403 và 3 bẫy khi đưa API 
 date: 2026-11-28
 weight: 3
 chapter: false
+pre: " <b> 3.3. </b> "
 ---
-
-# Blog 3: S3 private + CloudFront: 5 lỗi 403 và 3 bẫy khi đưa API vào cùng domain
 
 ### Bài đăng
 

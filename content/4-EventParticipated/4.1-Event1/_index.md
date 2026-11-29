@@ -3,9 +3,8 @@ title: "Event 1 - The thinking behind building the bot"
 date: 2026-09-26
 weight: 1
 chapter: false
+pre: " <b> 4.1. </b> "
 ---
-
-# Event 1: The thinking behind building the bot
 
 ### Event information
 

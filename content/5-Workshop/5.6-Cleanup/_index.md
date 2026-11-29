@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-# Clean-up
-
 Order matters: empty buckets before deleting them, and **disable CloudFront before
 deleting a distribution**. If CloudFormation deletes an enabled distribution, the
 stack deletion can fail with `DistributionNotDisabled`.

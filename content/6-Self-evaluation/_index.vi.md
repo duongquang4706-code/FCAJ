@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 6. </b> "
 ---
 
-# Tự đánh giá
-
 Trong thời gian thực tập từ 14/09/2026 đến 14/12/2026, em đã xây dựng NoteCollab
 end-to-end trên AWS và học cách thiết kế, triển khai, vận hành và kiểm soát chi
 phí một hệ thống cloud thực tế.

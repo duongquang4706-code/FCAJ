@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 7. </b> "
 ---
 
-# Chia sẻ và đóng góp ý kiến
-
 ### Cảm nhận về chương trình thực tập FCAJ
 
 Điều em thấy có giá trị nhất là chương trình buộc mình **sở hữu toàn bộ vòng

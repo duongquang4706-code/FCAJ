@@ -1,12 +1,10 @@
 ---
-title: "Week 6"
+title: "Week 6: Editor, autosave, conflicts"
 date: 2026-10-19
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-
-# Week 6: Editor, autosave, conflicts
 
 ### Week 6 Objectives:
 

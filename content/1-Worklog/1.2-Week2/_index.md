@@ -1,12 +1,10 @@
 ---
-title: "Week 2"
+title: "Week 2: Core AWS services & architecture"
 date: 2026-09-21
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-
-# Week 2: Core AWS services & architecture
 
 ### Week 2 Objectives:
 

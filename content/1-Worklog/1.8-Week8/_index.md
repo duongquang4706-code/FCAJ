@@ -1,12 +1,10 @@
 ---
-title: "Week 8"
+title: "Week 8: Presence & version history"
 date: 2026-11-02
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-
-# Week 8: Presence & version history
 
 ### Week 8 Objectives:
 

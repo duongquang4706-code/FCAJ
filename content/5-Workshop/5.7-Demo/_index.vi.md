@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-# Minh chứng sản phẩm chạy thực tế
-
 ### Liên kết (chọn hình thức minh chứng: link ứng dụng chạy thật)
 
 - **Ứng dụng:** https://d1xcr5mjpcmabb.cloudfront.net

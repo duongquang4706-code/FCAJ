@@ -1,12 +1,10 @@
 ---
-title: "Week 9"
+title: "Week 9: Image attachments"
 date: 2026-11-09
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-
-# Week 9: Image attachments
 
 ### Week 9 Objectives:
 

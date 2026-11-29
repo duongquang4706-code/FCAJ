@@ -1,12 +1,10 @@
 ---
-title: "Tuần 8"
+title: "Tuần 8: Presence & lịch sử phiên bản"
 date: 2026-11-02
 weight: 8
 chapter: false
 pre: " <b> 1.8. </b> "
 ---
-
-# Tuần 8: Presence & lịch sử phiên bản
 
 ### Mục tiêu tuần 8:
 

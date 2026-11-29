@@ -3,9 +3,8 @@ title: "Blog 2 - Serverless rẻ vì kiến trúc, không phải vì hạn mức
 date: 2026-11-27
 weight: 2
 chapter: false
+pre: " <b> 3.2. </b> "
 ---
-
-# Blog 2: Serverless rẻ vì kiến trúc, không phải vì hạn mức miễn phí
 
 ### Bài đăng
 

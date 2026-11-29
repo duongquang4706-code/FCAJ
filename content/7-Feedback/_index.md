@@ -1,12 +1,10 @@
 ---
-title: "Sharing and Feedback"
+title: "Sharing and feedback"
 date: 2026-11-11
 weight: 7
 chapter: false
 pre: " <b> 7. </b> "
 ---
-
-# Sharing and Feedback
 
 ### Thoughts on the FCAJ internship
 

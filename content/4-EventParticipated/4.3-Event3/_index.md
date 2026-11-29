@@ -3,9 +3,8 @@ title: "Event 3 - From Prototype to Production: Secure, Reliable, Scalable Enter
 date: 2026-11-14
 weight: 3
 chapter: false
+pre: " <b> 4.3. </b> "
 ---
-
-# Event 3: From Prototype to Production: Secure, Reliable, Scalable Enterprise AI on the Cloud
 
 ### Event information
 

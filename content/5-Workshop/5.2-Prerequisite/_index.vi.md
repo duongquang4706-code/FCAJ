@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# Điều kiện tiên quyết
-
 ### Tài khoản AWS
 
 - Một tài khoản AWS (Free plan hoặc Paid plan đều được).

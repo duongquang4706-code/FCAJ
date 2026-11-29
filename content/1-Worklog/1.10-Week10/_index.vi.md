@@ -1,12 +1,10 @@
 ---
-title: "Tuần 10"
+title: "Tuần 10: Nhóm chia sẻ"
 date: 2026-11-16
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-
-# Tuần 10: Nhóm chia sẻ
 
 ### Mục tiêu tuần 10:
 

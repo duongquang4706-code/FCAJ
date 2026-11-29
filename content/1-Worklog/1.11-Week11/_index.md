@@ -1,12 +1,10 @@
 ---
-title: "Week 11"
+title: "Week 11: Monitoring, WAF & edge infrastructure"
 date: 2026-11-23
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-
-# Week 11: Monitoring, WAF & edge infrastructure
 
 ### Week 11 Objectives:
 

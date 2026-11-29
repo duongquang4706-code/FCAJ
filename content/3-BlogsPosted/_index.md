@@ -1,12 +1,10 @@
 ---
-title: "Published blog posts"
+title: "Blogs posted"
 date: 2026-11-26
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
-
-# Published blog posts
 
 Three hand-written posts, each grounded in real evidence from the project
 (error messages, measured numbers, real configuration).

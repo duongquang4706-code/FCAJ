@@ -3,9 +3,8 @@ title: "Blog 2 - Serverless is cheap because of the architecture, not the free t
 date: 2026-11-27
 weight: 2
 chapter: false
+pre: " <b> 3.2. </b> "
 ---
-
-# Blog 2: Serverless is cheap because of the architecture, not the free tier
 
 ### Post
 

@@ -3,9 +3,8 @@ title: "Blog 1 - Reading AccessDenied correctly: four permission layers and the 
 date: 2026-11-26
 weight: 1
 chapter: false
+pre: " <b> 3.1. </b> "
 ---
-
-# Blog 1: Reading AccessDenied correctly: four permission layers and the Free plan account
 
 ### Post
 

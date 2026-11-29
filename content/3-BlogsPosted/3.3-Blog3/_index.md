@@ -3,9 +3,8 @@ title: "Blog 3 - Private S3 + CloudFront: five 403s and three traps when the API
 date: 2026-11-28
 weight: 3
 chapter: false
+pre: " <b> 3.3. </b> "
 ---
-
-# Blog 3: Private S3 + CloudFront: five 403s and three traps when the API shares the domain
 
 ### Post
 

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-# Hướng dẫn triển khai từng bước
-
 Thứ tự dưới đây có một điểm vòng: backend cần domain CloudFront để cấu hình
 Cognito callback, còn lớp edge cần domain API. Vì vậy ta deploy backend trước với
 domain tạm, tạo edge, rồi cập nhật backend lần hai.

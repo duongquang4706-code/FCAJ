@@ -1,12 +1,10 @@
 ---
-title: "Week 7"
+title: "Week 7: Sharing & permissions"
 date: 2026-10-26
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-
-# Week 7: Sharing & permissions
 
 ### Week 7 Objectives:
 

@@ -1,12 +1,10 @@
 ---
-title: "Tuần 6"
+title: "Tuần 6: Editor, autosave, xung đột"
 date: 2026-10-19
 weight: 6
 chapter: false
 pre: " <b> 1.6. </b> "
 ---
-
-# Tuần 6: Editor, autosave, xung đột
 
 ### Mục tiêu tuần 6:
 

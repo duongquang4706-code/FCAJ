@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.4. </b> "
 ---
 
-# Step-by-step lab guide
-
 The order below has one loop: the backend needs the CloudFront domain for Cognito
 callbacks, while the edge layer needs the API domain. Deploy the backend with a
 temporary domain first, create the edge, then update the backend.

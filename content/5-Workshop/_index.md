@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# NoteCollab Workshop
-
 Build and deploy a serverless collaborative note-taking app on AWS, from an empty
 account to a working product with monitoring and protection.
 

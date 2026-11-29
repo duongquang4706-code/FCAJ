@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Architecture & data flow
-
 ### Diagram
 
 ```

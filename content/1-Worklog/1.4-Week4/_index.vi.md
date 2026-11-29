@@ -1,12 +1,10 @@
 ---
-title: "Tuần 4"
+title: "Tuần 4: Chống ghi đè & frontend tĩnh"
 date: 2026-10-05
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-
-# Tuần 4: Chống ghi đè & frontend tĩnh
 
 ### Mục tiêu tuần 4:
 

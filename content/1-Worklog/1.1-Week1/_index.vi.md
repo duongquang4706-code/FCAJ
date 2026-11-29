@@ -1,12 +1,10 @@
 ---
-title: "Tuần 1"
+title: "Tuần 1: Làm quen & an toàn tài khoản"
 date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-
-# Tuần 1: Làm quen & an toàn tài khoản
 
 ### Mục tiêu tuần 1:
 

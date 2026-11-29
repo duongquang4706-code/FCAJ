@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-# Kiểm thử & đo lường
-
 ### Ma trận kiểm thử chức năng
 
 | Trường hợp | Cách làm | Kết quả mong đợi |

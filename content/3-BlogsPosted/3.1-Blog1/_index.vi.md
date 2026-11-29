@@ -3,9 +3,8 @@ title: "Blog 1 - Đọc AccessDenied đúng cách: 4 tầng chặn quyền và a
 date: 2026-11-26
 weight: 1
 chapter: false
+pre: " <b> 3.1. </b> "
 ---
-
-# Blog 1: Đọc AccessDenied đúng cách: 4 tầng chặn quyền và account Free plan
 
 ### Bài đăng
 

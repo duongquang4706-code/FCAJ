@@ -1,12 +1,10 @@
 ---
-title: "Week 5"
+title: "Week 5: Caching, Cognito & JWT"
 date: 2026-10-12
 weight: 5
 chapter: false
 pre: " <b> 1.5. </b> "
 ---
-
-# Week 5: Caching, Cognito & JWT
 
 ### Week 5 Objectives:
 

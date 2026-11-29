@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Workshop overview
-
 ### What you will build
 
 A working collaborative note-taking app on AWS: Cognito sign-in, rich-text notes

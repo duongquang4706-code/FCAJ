@@ -1,12 +1,10 @@
 ---
-title: "Self-Assessment"
+title: "Self-assessment"
 date: 2026-11-11
 weight: 6
 chapter: false
 pre: " <b> 6. </b> "
 ---
-
-# Self-Assessment
 
 During the internship from 14/09/2026 to 14/12/2026, I built NoteCollab end-to-end
 on AWS and learned to design, deploy, operate and cost-control a real cloud system.

@@ -1,12 +1,10 @@
 ---
-title: "Tuần 9"
+title: "Tuần 9: Ảnh đính kèm"
 date: 2026-11-09
 weight: 9
 chapter: false
 pre: " <b> 1.9. </b> "
 ---
-
-# Tuần 9: Ảnh đính kèm
 
 ### Mục tiêu tuần 9:
 

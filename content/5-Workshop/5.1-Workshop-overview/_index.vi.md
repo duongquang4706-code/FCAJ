@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.1. </b> "
 ---
 
-# Tổng quan Workshop
-
 ### Bạn sẽ xây gì
 
 Một ứng dụng ghi chú cộng tác chạy thật trên AWS: đăng nhập bằng Cognito, tạo và

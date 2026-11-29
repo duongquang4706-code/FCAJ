@@ -1,12 +1,10 @@
 ---
-title: "Các bài blogs đã đăng"
+title: "Các bài blog đã đăng"
 date: 2026-11-26
 weight: 3
 chapter: false
 pre: " <b> 3. </b> "
 ---
-
-# Các bài blogs đã đăng
 
 Ba bài viết tay, mỗi bài dùng bằng chứng thật từ quá trình làm đồ án (câu lỗi,
 số liệu đo, cấu hình thật) nên không trùng nội dung có sẵn.

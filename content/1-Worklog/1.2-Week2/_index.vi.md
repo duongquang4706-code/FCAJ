@@ -1,12 +1,10 @@
 ---
-title: "Tuần 2"
+title: "Tuần 2: Dịch vụ AWS cốt lõi & kiến trúc"
 date: 2026-09-21
 weight: 2
 chapter: false
 pre: " <b> 1.2. </b> "
 ---
-
-# Tuần 2: Dịch vụ AWS cốt lõi & kiến trúc
 
 ### Mục tiêu tuần 2:
 

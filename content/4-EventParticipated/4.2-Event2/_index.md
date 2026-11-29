@@ -3,9 +3,8 @@ title: "Event 2 - AWS Cloud and AI Day Hanoi 2026"
 date: 2026-09-29
 weight: 2
 chapter: false
+pre: " <b> 4.2. </b> "
 ---
-
-# Event 2: AWS Cloud and AI Day Hanoi 2026
 
 ### Event information
 

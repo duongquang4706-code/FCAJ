@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 4. </b> "
 ---
 
-# Events attended
-
 During the internship I joined three professional/community events.
 
 | #   | Event                                               | Date       | Main content                                                |

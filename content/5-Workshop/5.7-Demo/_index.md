@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.7. </b> "
 ---
 
-# Product demo
-
 ### Links (evidence: the live application link)
 
 - **Application:** https://d1xcr5mjpcmabb.cloudfront.net

@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5. </b> "
 ---
 
-# Workshop NoteCollab
-
 Xây dựng và triển khai ứng dụng ghi chú cộng tác serverless trên AWS, từ tài
 khoản trống đến một sản phẩm chạy thật có giám sát và bảo vệ.
 

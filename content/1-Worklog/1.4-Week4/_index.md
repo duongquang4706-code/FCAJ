@@ -1,12 +1,10 @@
 ---
-title: "Week 4"
+title: "Week 4: Conflict control & static frontend"
 date: 2026-10-05
 weight: 4
 chapter: false
 pre: " <b> 1.4. </b> "
 ---
-
-# Week 4: Conflict control & static frontend
 
 ### Week 4 Objectives:
 

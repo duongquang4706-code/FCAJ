@@ -1,12 +1,10 @@
 ---
-title: "Tuần 7"
+title: "Tuần 7: Chia sẻ & phân quyền"
 date: 2026-10-26
 weight: 7
 chapter: false
 pre: " <b> 1.7. </b> "
 ---
-
-# Tuần 7: Chia sẻ & phân quyền
 
 ### Mục tiêu tuần 7:
 

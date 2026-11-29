@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.6. </b> "
 ---
 
-# Dọn dẹp tài nguyên
-
 Thứ tự quan trọng: bucket phải rỗng trước khi xoá, và **phải disable CloudFront
 trước khi xoá distribution**. Nếu CloudFormation xoá distribution đang bật, stack
 delete có thể fail với `DistributionNotDisabled`.

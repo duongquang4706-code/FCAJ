@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-# Worklog
-
 Internship period: **14/09/2026 – 14/12/2026**. This worklog covers **11
 consecutive working weeks** (14/09 – 27/11/2026); 28/11 – 14/12 is reserved for
 finishing the report, the three blog posts and demo preparation.

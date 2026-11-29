@@ -1,12 +1,10 @@
 ---
-title: "Các events đã tham gia"
+title: "Các sự kiện đã tham gia"
 date: 2026-09-26
 weight: 4
 chapter: false
 pre: " <b> 4. </b> "
 ---
-
-# Các events đã tham gia
 
 Trong thời gian thực tập tôi tham gia 3 sự kiện chuyên môn/cộng đồng.
 

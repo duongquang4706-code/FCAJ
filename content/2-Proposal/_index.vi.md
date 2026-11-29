@@ -6,7 +6,6 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# NoteCollab
 ## Ứng dụng ghi chú cộng tác serverless trên AWS
 
 ### 1. Tổng quan bài toán / giải pháp

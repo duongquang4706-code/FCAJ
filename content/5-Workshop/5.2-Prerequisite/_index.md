@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.2. </b> "
 ---
 
-# Prerequisites
-
 ### AWS account
 
 - An AWS account (Free or Paid plan both work).

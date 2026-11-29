@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.5. </b> "
 ---
 
-# Testing & validation
-
 ### Functional test matrix
 
 | Case | How | Expected |

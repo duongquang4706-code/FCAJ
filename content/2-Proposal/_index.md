@@ -6,7 +6,6 @@ chapter: false
 pre: " <b> 2. </b> "
 ---
 
-# NoteCollab
 ## A Serverless Collaborative Note-Taking Application on AWS
 
 ### 1. Problem Overview & Solution

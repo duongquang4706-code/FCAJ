@@ -1,12 +1,10 @@
 ---
-title: "Tuần 11"
+title: "Tuần 11: Giám sát, WAF & hạ tầng edge"
 date: 2026-11-23
 weight: 11
 chapter: false
 pre: " <b> 1.11. </b> "
 ---
-
-# Tuần 11: Giám sát, WAF & hạ tầng edge
 
 ### Mục tiêu tuần 11:
 

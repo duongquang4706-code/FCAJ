@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 5.3. </b> "
 ---
 
-# Kiến trúc & luồng dữ liệu
-
 ### Sơ đồ
 
 ![Kiến trúc NoteCollab](/images/2-Proposal/notecollab-architecture.png)

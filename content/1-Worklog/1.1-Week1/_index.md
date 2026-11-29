@@ -1,12 +1,10 @@
 ---
-title: "Week 1"
+title: "Week 1: Onboarding & account safety"
 date: 2026-09-14
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
-
-# Week 1: Onboarding & account safety
 
 ### Week 1 Objectives:
 

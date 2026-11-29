@@ -1,12 +1,10 @@
 ---
-title: "Tuần 3"
+title: "Tuần 3: DynamoDB & CRUD API"
 date: 2026-09-28
 weight: 3
 chapter: false
 pre: " <b> 1.3. </b> "
 ---
-
-# Tuần 3: DynamoDB & CRUD API
 
 ### Mục tiêu tuần 3:
 

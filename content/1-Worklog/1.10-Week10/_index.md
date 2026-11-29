@@ -1,12 +1,10 @@
 ---
-title: "Week 10"
+title: "Week 10: Shared groups"
 date: 2026-11-16
 weight: 10
 chapter: false
 pre: " <b> 1.10. </b> "
 ---
-
-# Week 10: Shared groups
 
 ### Week 10 Objectives:
 

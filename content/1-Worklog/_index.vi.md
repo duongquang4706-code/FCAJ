@@ -6,8 +6,6 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-# Worklog
-
 Thời gian thực tập: **14/09/2026 – 14/12/2026**. Worklog ghi **11 tuần làm việc
 liên tục** (14/09 – 27/11/2026); giai đoạn 28/11 – 14/12 dành cho hoàn thiện báo
 cáo, 3 bài blog và chuẩn bị demo.
